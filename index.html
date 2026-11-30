@@ -7,21 +7,25 @@
 
   <title>Clodoaldo Fernandes — Analista e Desenvolvedor de Sistemas</title>
   <meta name="description"
-    content="Analista e Desenvolvedor de Sistemas em João Pessoa/PB, criação de soluções digitais. Também Corretor de Imóveis (CRECI 14.464-F).">
+    content="Analista e Desenvolvedor de Sistemas em João Pessoa/PB. Sistemas web, sites e soluções digitais sob medida. Também atuo como corretor de imóveis (CRECI 14.464-F).">
   <meta name="keywords"
-    content="Analista de Sistemas, Desenvolvedor Web, João Pessoa, Criação de Soluções Digitais, Corretor de imóveis, CRECI 14464, Contrato de compra e venda, Calculadora de financiamento">
+    content="Analista de Sistemas, Desenvolvedor Web, João Pessoa, Sistemas web, Criação de sites, Soluções digitais, Cliente Fácil, Estética Fácil, Fisioterapia Fácil, Loja Fácil, ProfiPost">
   <meta name="author" content="Clodoaldo Fernandes">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clodoaldofernandes.com.br/">
   <meta property="og:title" content="Clodoaldo Fernandes — Analista e Desenvolvedor de Sistemas">
   <meta property="og:description"
-    content="Criação de soluções digitais e desenvolvimento de sistemas web com um profissional especializado.">
-  <meta property="og:image" content="https://clodoaldofernandes.com.br/foto-perfil.jpeg">
+    content="Sistemas web, sites e soluções digitais sob medida. 5 sistemas e 5 sites no ar.">
+  <meta property="og:image" content="https://clodoaldofernandes.com.br/og-site.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://clodoaldofernandes.com.br/og-site.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MBJFQR0X9J"></script>
@@ -36,885 +40,270 @@
 
   <style>
     :root {
-      --azul: #1a56db;
-      --azul-escuro: #1340a8;
-      --azul-claro: #e8f0fe;
-      --cinza-borda: #e5e7eb;
-      --cinza-texto: #555;
-      --cinza-fundo: #f8faff;
-      --preto: #111;
-      --branco: #fff;
-      --instagram: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-      --sombra: 0 8px 32px rgba(26, 86, 219, 0.12);
-      --radius: 14px;
-      --transition: 0.25s ease;
+      --fundo: #0b1020;
+      --fundo2: #101734;
+      --painel: #141c3d;
+      --borda: rgba(255, 255, 255, .10);
+      --texto: #e6eaf7;
+      --suave: #a3aed0;
+      --azul: #3b82f6;
+      --roxo: #8b5cf6;
+      --verde: #34d399;
+      --amarelo: #facc15;
+      --rosa: #ec4899;
+      --teal: #14b8a6;
+      --radius: 18px;
+      --transition: .25s ease;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       font-family: 'Inter', 'Segoe UI', sans-serif;
-      color: #222;
-      background: var(--branco);
+      color: var(--texto);
+      background: var(--fundo);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
+    a { color: inherit; }
+
+    /* NAV */
     nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--cinza-borda);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 2rem;
-      z-index: 1000;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .9rem 2rem;
+      background: rgba(11, 16, 32, .75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--borda);
       transition: box-shadow var(--transition);
     }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(0, 0, 0, .35); }
+    .logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1rem; color: var(--texto); text-decoration: none; }
+    .logo span { color: var(--azul); }
+    nav ul { list-style: none; display: flex; gap: 1.6rem; }
+    nav ul a { text-decoration: none; color: var(--suave); font-size: .88rem; font-weight: 500; transition: color var(--transition); }
+    nav ul a:hover, nav ul a.ativo { color: #fff; }
 
-    nav.scrolled {
-      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    .logo {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--azul);
-      letter-spacing: -0.5px;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-    }
-
-    nav ul a {
-      text-decoration: none;
-      color: #444;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color var(--transition);
-      position: relative;
-      padding-bottom: 2px;
-    }
-
-    nav ul a::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--azul);
-      border-radius: 2px;
-      transition: width var(--transition);
-    }
-
-    nav ul a:hover {
-      color: var(--azul);
-    }
-
-    nav ul a:hover::after {
-      width: 100%;
-    }
-
-    nav ul a.ativo {
-      color: var(--azul);
-    }
-
-    nav ul a.ativo::after {
-      width: 100%;
-    }
-
+    /* HERO */
     #inicio {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 7rem 2rem 5rem;
-      background: linear-gradient(135deg, #eef3ff 0%, #fff 60%);
+      display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 2rem;
+      max-width: 1200px; margin: 0 auto; padding: 7rem 2rem 4rem;
       position: relative;
-      overflow: hidden;
     }
-
     #inicio::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      right: -100px;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(26, 86, 219, 0.06) 0%, transparent 70%);
-      pointer-events: none;
+      content: ''; position: absolute; inset: -10% 0 auto 0; height: 90%;
+      background: radial-gradient(circle at 25% 30%, rgba(59, 130, 246, .22), transparent 55%),
+                  radial-gradient(circle at 85% 70%, rgba(139, 92, 246, .20), transparent 55%);
+      z-index: -1; pointer-events: none;
     }
-
-    .hero-avatar-img {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid var(--azul);
-      margin: 0 auto 1.5rem;
-      display: block;
-      box-shadow: 0 0 0 8px rgba(26, 86, 219, 0.1);
-      animation: fadeDown 0.7s ease both;
+    .etiqueta {
+      display: inline-block; background: rgba(250, 204, 21, .14); color: var(--amarelo);
+      border: 1px solid rgba(250, 204, 21, .45); font-weight: 700; font-size: .78rem; letter-spacing: 1.2px;
+      text-transform: uppercase; padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1.2rem;
     }
-
-    #inicio h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-      letter-spacing: -1px;
-      animation: fadeDown 0.7s 0.1s ease both;
+    #inicio h1 { font-size: 3.3rem; line-height: 1.08; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 1.1rem; }
+    #inicio h1 span { background: linear-gradient(90deg, #60a5fa, #a78bfa, #34d399); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { font-size: 1.1rem; color: var(--suave); max-width: 520px; margin-bottom: 1.6rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+    .chip {
+      font-family: 'JetBrains Mono', monospace; font-size: .78rem; font-weight: 700; color: #cbd5ff;
+      background: rgba(59, 130, 246, .14); border: 1px solid rgba(59, 130, 246, .45); padding: .3rem .75rem; border-radius: 999px;
     }
-
-    #inicio h1 span {
-      color: var(--azul);
-    }
-
-    #inicio p {
-      font-size: 1.05rem;
-      color: var(--cinza-texto);
-      margin-bottom: 0.3rem;
-      animation: fadeDown 0.7s 0.2s ease both;
-    }
-
-    .badges {
-      display: flex;
-      gap: 0.6rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 1.5rem;
-      animation: fadeDown 0.7s 0.3s ease both;
-    }
-
-    .badge {
-      background: var(--azul-claro);
-      color: var(--azul);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-      animation: fadeDown 0.7s 0.4s ease both;
-    }
-
+    .botoes { display: flex; flex-wrap: wrap; gap: .8rem; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 2rem;
-      background: var(--azul);
-      color: var(--branco);
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
-      box-shadow: 0 4px 14px rgba(26, 86, 219, 0.3);
-    }
-
-    .btn:hover {
-      background: var(--azul-escuro);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(26, 86, 219, 0.4);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 2rem;
-      background: var(--branco);
-      color: var(--azul);
-      border: 2px solid var(--azul);
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background var(--transition), color var(--transition), transform var(--transition);
-    }
-
-    .btn-outline:hover {
-      background: var(--azul);
-      color: var(--branco);
-      transform: translateY(-2px);
-    }
-
-    .section-wrap {
-      padding: 5rem 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      font-size: 1.9rem;
-      font-weight: 800;
-      margin-bottom: 0.4rem;
-      color: var(--preto);
-      letter-spacing: -0.5px;
-    }
-
-    .section-line {
-      width: 48px;
-      height: 4px;
-      background: var(--azul);
-      border-radius: 2px;
-      margin-bottom: 2.5rem;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    #sobre {
-      background: var(--branco);
-    }
-
-    .sobre-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2.5rem;
-    }
-
-    .sobre-bloco h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      color: var(--azul);
-    }
-
-    .sobre-bloco p {
-      color: var(--cinza-texto);
-      line-height: 1.85;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-    }
-
-    .linha-esquerda {
-      border-left: 3px solid var(--azul);
-      padding-left: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .linha-esquerda-cinza {
-      border-left: 3px solid var(--cinza-borda);
-      padding-left: 1rem;
-    }
-
-    .linha-esquerda p,
-    .linha-esquerda-cinza p {
-      font-size: 0.9rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #f3f4f6;
-      color: #444;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    #servicos {
-      background: var(--cinza-fundo);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--branco);
-      border: 1px solid var(--cinza-borda);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
-      cursor: default;
-    }
-
-    .card:hover {
-      box-shadow: var(--sombra);
-      transform: translateY(-5px);
-      border-color: rgba(26, 86, 219, 0.2);
-    }
-
-    .card-icon {
-      font-size: 1.8rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .card h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: var(--preto);
-    }
-
-    .card p {
-      font-size: 0.87rem;
-      color: #666;
-      line-height: 1.65;
-    }
-
-    .imovel-destaque {
-      margin-top: 2.5rem;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--cinza-borda);
-      box-shadow: var(--sombra);
-    }
-
-    .imovel-destaque img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .imovel-destaque-texto {
-      padding: 1.25rem 1.5rem;
-      background: var(--branco);
-    }
-
-    .imovel-destaque-texto h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--preto);
-      margin-bottom: 0.3rem;
-    }
-
-    .imovel-destaque-texto p {
-      font-size: 0.88rem;
-      color: #666;
-      line-height: 1.6;
-    }
-
-    #portfolio {
-      background: var(--branco);
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .proj-card {
-      border: 1px solid var(--cinza-borda);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: box-shadow var(--transition), transform var(--transition);
-    }
-
-    .proj-card:hover {
-      box-shadow: var(--sombra);
-      transform: translateY(-5px);
-    }
-
-    .proj-card.destaque {
-      border: 2px solid var(--azul);
-    }
-
-    .proj-header {
-      background: var(--azul);
-      padding: 1.5rem;
-      color: var(--branco);
-    }
-
-    .proj-card.destaque .proj-header {
-      background: #0f172a;
-    }
-
-    .proj-header-icon {
-      font-size: 1.8rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .proj-header h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-top: 0.25rem;
-    }
-
-    .proj-body {
-      padding: 1rem 1.5rem 1.5rem;
-    }
-
-    .proj-body p {
-      font-size: 0.88rem;
-      color: #666;
-      margin-bottom: 1rem;
-      line-height: 1.65;
-    }
-
-    .selo {
-      display: inline-block;
-      background: #fde68a;
-      color: #92400e;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.3px;
-    }
-
-    .proj-link {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.5rem 1.25rem;
-      background: var(--azul);
-      color: var(--branco);
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: background var(--transition), transform var(--transition);
-    }
-
-    .proj-link:hover {
-      background: var(--azul-escuro);
-      transform: translateY(-1px);
-    }
-
-    .proj-link.dark {
-      background: #0f172a;
-    }
-
-    .proj-link.dark:hover {
-      background: #1e293b;
-    }
-
-    #contato {
-      background: var(--cinza-fundo);
-    }
-
-    .contato-inner {
-      background: var(--branco);
-      border-radius: var(--radius);
-      padding: 3rem 2.5rem;
-      box-shadow: var(--sombra);
-      border: 1px solid var(--cinza-borda);
-    }
-
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-      color: #333;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.8rem 1rem;
-      border: 1.5px solid var(--cinza-borda);
-      border-radius: 9px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      transition: border-color var(--transition), box-shadow var(--transition);
-      outline: none;
-      background: #fafafa;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--azul);
-      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
-      background: var(--branco);
-    }
-
-    .form-group input.erro,
-    .form-group textarea.erro {
-      border-color: #e53e3e;
-      box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
-    }
-
-    .form-group .erro-msg {
-      color: #e53e3e;
-      font-size: 0.78rem;
-      margin-top: 0.3rem;
-      display: none;
-    }
-
-    .form-group textarea {
-      height: 130px;
-      resize: vertical;
-    }
-
-    .btn-enviar {
-      background: var(--azul);
-      color: var(--branco);
-      border: none;
-      padding: 0.85rem 2.5rem;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
-      box-shadow: 0 4px 14px rgba(26, 86, 219, 0.3);
-      font-family: inherit;
-    }
-
-    .btn-enviar:hover:not(:disabled) {
-      background: var(--azul-escuro);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(26, 86, 219, 0.4);
-    }
-
-    .btn-enviar:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .msg-sucesso {
-      display: none;
-      background: #d1fae5;
-      color: #065f46;
-      padding: 1rem 1.25rem;
-      border-radius: 9px;
-      margin-top: 1rem;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border-left: 4px solid #10b981;
-    }
-
-    .msg-erro-form {
-      display: none;
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 1rem 1.25rem;
-      border-radius: 9px;
-      margin-top: 1rem;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border-left: 4px solid #e53e3e;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2.5rem 2rem;
-      background: var(--preto);
-      color: #aaa;
-      font-size: 0.85rem;
-    }
-
-    footer span {
-      color: var(--azul);
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .social-links a {
-      color: var(--branco);
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: transform var(--transition), opacity var(--transition);
-    }
-
-    .social-links a.insta-link {
-      background: var(--instagram);
-    }
-
-    .social-links a:hover {
-      transform: scale(1.15);
-      opacity: 0.9;
-    }
-
-    @keyframes fadeDown {
-      from {
-        opacity: 0;
-        transform: translateY(-20px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      .reveal,
-      .hero-avatar-img,
-      #inicio h1,
-      #inicio p,
-      .badges,
-      .hero-buttons {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-    }
-
-/* MENU NO CELULAR */
-    @media (max-width: 600px) {
-      nav {
-        padding: 0.8rem 0.75rem;
-        justify-content: center;
-      }
-
-      nav ul {
-        gap: 0.9rem;
-      }
-
-      nav ul a {
-        font-size: 0.8rem;
-      }
-    }
-
-/* CARROSSEL */
-    .carrossel-wrap {
-      margin-top: 2.5rem;
-      position: relative;
-    }
-
-    .carrossel-container {
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--sombra);
-      border: 1px solid var(--cinza-borda);
-      position: relative;
-      height: 380px;
-      background: #f3f4f6;
-    }
-
-    .carrossel-vazio {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      gap: .75rem;
-      color: #aaa;
-      font-size: .95rem;
-    }
-
+      display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; cursor: pointer;
+      font-weight: 700; font-size: .95rem; padding: .85rem 1.6rem; border-radius: 12px; border: 2px solid transparent;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-azul { background: linear-gradient(135deg, #3b82f6, #6366f1); color: #fff; box-shadow: 0 8px 26px rgba(59, 130, 246, .38); }
+    .btn-zap { background: #25d366; color: #052e16; box-shadow: 0 8px 26px rgba(37, 211, 102, .28); }
+    .btn-borda { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .28); }
+    .btn-borda:hover { background: rgba(255, 255, 255, .08); }
+    .hero-img { position: relative; }
+    .hero-img img { width: 100%; display: block; animation: flutuar 7s ease-in-out infinite; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)); }
+    @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+    /* FAIXA */
+    .faixa { max-width: 1100px; margin: 0 auto 1rem; padding: 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .num { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--radius); padding: 1.2rem 1rem; text-align: center; }
+    .num b { display: block; font-size: 2rem; font-weight: 800; background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .num span { font-size: .85rem; color: var(--suave); }
+
+    /* SEÇÕES */
+    section { position: relative; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 5rem 2rem; }
+    .titulo { font-size: 2rem; font-weight: 800; letter-spacing: -.6px; margin-bottom: .4rem; }
+    .linha { width: 56px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--azul), var(--roxo)); margin-bottom: 1rem; }
+    .lead { color: var(--suave); max-width: 640px; margin-bottom: 2.4rem; }
+    .alt { background: var(--fundo2); }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* SISTEMAS */
+    .grid-sis { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.6rem; }
+    .sis {
+      background: var(--painel); border: 1px solid var(--borda); border-radius: 22px; padding: 1.3rem 1.3rem 1.5rem;
+      display: flex; flex-direction: column; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      perspective: 1000px;
+    }
+    .sis:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0, 0, 0, .4); border-color: var(--cor); }
+    .sis-img { background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--cor) 30%, transparent), transparent 70%); border-radius: 16px; padding: .8rem; margin-bottom: 1.1rem; }
+    .sis-img img { width: 100%; display: block; transform: rotateY(-9deg) rotateX(5deg); transition: transform .5s ease; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .5)); }
+    .sis:hover .sis-img img { transform: rotateY(0) rotateX(0) scale(1.02); }
+    .sis h3 { font-size: 1.3rem; font-weight: 800; color: var(--cor); }
+    .pub { font-size: .85rem; font-weight: 600; color: var(--suave); margin-bottom: .6rem; }
+    .sis p { font-size: .92rem; color: #c3cbe6; margin-bottom: 1rem; flex: 1; }
+    .sis .tags { margin-bottom: 1.1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag { font-size: .72rem; font-weight: 700; color: #dbe2ff; background: rgba(255, 255, 255, .07); border: 1px solid var(--borda); padding: .22rem .6rem; border-radius: 8px; }
+    .sis-btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .sbtn { text-decoration: none; font-weight: 700; font-size: .85rem; padding: .6rem 1.1rem; border-radius: 10px; border: 2px solid var(--cor); transition: transform var(--transition), background var(--transition); }
+    .sbtn.cheio { background: var(--cor); color: #0b1020; }
+    .sbtn.vazio { color: var(--cor); }
+    .sbtn:hover { transform: translateY(-2px); }
+    .ver-todos { text-align: center; margin-top: 2.2rem; }
+
+    /* SITES */
+    .grid-sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; }
+    .site {
+      position: relative; overflow: hidden; text-decoration: none; display: block;
+      background: var(--painel); border: 1px solid var(--borda); border-radius: var(--radius); padding: 1.4rem;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .site::before { content: ''; position: absolute; width: 150px; height: 150px; right: -50px; top: -50px; border-radius: 50%; background: var(--cor); opacity: .25; filter: blur(30px); }
+    .site:hover { transform: translateY(-5px); border-color: var(--cor); box-shadow: 0 16px 40px rgba(0, 0, 0, .4); }
+    .site .ico { width: 46px; height: 46px; border-radius: 14px; background: var(--cor); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #0b1020; margin-bottom: .9rem; position: relative; }
+    .site h3 { font-size: 1rem; font-weight: 800; margin-bottom: .2rem; position: relative; }
+    .site small { font-family: 'JetBrains Mono', monospace; color: var(--suave); font-size: .72rem; position: relative; word-break: break-all; }
+    .site .ar { display: inline-block; margin-top: .8rem; font-size: .68rem; font-weight: 800; color: var(--verde); border: 1px solid var(--verde); padding: .1rem .5rem; border-radius: 999px; position: relative; }
+
+    /* TECNOLOGIAS */
+    .tech-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; }
+    .tech-chips { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+    .tech-chips .chip { font-size: .9rem; padding: .5rem 1rem; }
+    .codigo {
+      background: #0a0f24; border: 1px solid var(--borda); border-radius: 20px; padding: 1.4rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: #c8d0f0; box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+      transform: perspective(1000px) rotateY(-8deg) rotateX(3deg);
+    }
+    .codigo .pt { display: flex; gap: 6px; margin-bottom: 1rem; }
+    .codigo .pt i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .codigo .k { color: #a78bfa; } .codigo .s { color: #6ee7b7; } .codigo .t { color: #34d399; } .codigo .y { color: #facc15; }
+
+    /* SOBRE */
+    .sobre-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.4rem; }
+    .sobre-grid p { color: #c3cbe6; margin-bottom: 1rem; }
+    .caixa { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--radius); padding: 1.5rem; }
+    .caixa h3 { font-size: 1rem; margin-bottom: .6rem; color: #fff; }
+    .caixa p { font-size: .9rem; margin-bottom: .6rem; }
+    .caixa + .caixa { margin-top: 1.2rem; }
+
+    /* FERRAMENTAS */
+    .grid-fer { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .fer { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--radius); padding: 1.5rem; transition: transform var(--transition), border-color var(--transition); }
+    .fer:hover { transform: translateY(-5px); border-color: rgba(59, 130, 246, .6); }
+    .fer .ic { font-size: 1.8rem; margin-bottom: .5rem; }
+    .fer h3 { font-size: 1rem; margin-bottom: .4rem; }
+    .fer p { font-size: .88rem; color: var(--suave); margin-bottom: 1rem; }
+    .fer a { color: #93c5fd; font-weight: 700; font-size: .88rem; text-decoration: none; }
+    .fer a:hover { text-decoration: underline; }
+
+    /* IMOVEIS */
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .mini { background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 1.1rem; }
+    .mini b { display: block; margin-bottom: .2rem; }
+    .mini span { font-size: .83rem; color: var(--suave); }
+
+    .carrossel-wrap { margin-top: 2rem; position: relative; }
+    .carrossel-container { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--borda); position: relative; height: 380px; background: var(--painel); }
+    .carrossel-vazio { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: .75rem; color: var(--suave); font-size: .95rem; }
     .carrossel-vazio span { font-size: 3rem; }
-
-    .carrossel-vazio a {
-      color: var(--azul);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: .88rem;
-    }
-
-    .carrossel-track {
-      display: flex;
-      height: 100%;
-      transition: transform .45s ease;
-    }
-
-    .carrossel-slide {
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .carrossel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .carrossel-slide .slide-sem-foto {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 5rem;
-      background: #e5e7eb;
-      color: #ccc;
-    }
-
-    .carrossel-slide .slide-info {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      background: linear-gradient(transparent, rgba(0,0,0,.75));
-      color: white;
-      padding: 2rem 1.5rem 1.25rem;
-    }
-
-    .slide-tipo {
-      display: inline-block;
-      background: var(--azul);
-      color: white;
-      font-size: .68rem;
-      font-weight: 700;
-      padding: .2rem .6rem;
-      border-radius: 999px;
-      margin-bottom: .5rem;
-      text-transform: uppercase;
-      letter-spacing: .3px;
-    }
-
+    .carrossel-vazio a { color: #93c5fd; text-decoration: none; font-weight: 600; font-size: .88rem; }
+    .carrossel-track { display: flex; height: 100%; transition: transform .45s ease; }
+    .carrossel-slide { min-width: 100%; height: 100%; position: relative; flex-shrink: 0; }
+    .carrossel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .carrossel-slide .slide-sem-foto { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 5rem; background: #1a2347; color: #3a4678; }
+    .carrossel-slide .slide-info { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); color: white; padding: 2rem 1.5rem 1.25rem; }
+    .slide-tipo { display: inline-block; background: var(--azul); color: white; font-size: .68rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; margin-bottom: .5rem; text-transform: uppercase; letter-spacing: .3px; }
     .slide-tipo.venda { background: #0f172a; }
     .slide-tipo.locacao { background: #059669; }
     .slide-tipo.temporada { background: #7c3aed; }
-
-    .slide-titulo {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: .25rem;
-    }
-
-    .slide-preco {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: #fde68a;
-    }
-
-    .slide-local {
-      font-size: .82rem;
-      opacity: .85;
-      margin-top: .2rem;
-    }
-
-    .carrossel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255,255,255,.9);
-      border: none;
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      font-size: 1.5rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 12px rgba(0,0,0,.15);
-      transition: background .2s, transform .2s;
-      z-index: 10;
-      line-height: 1;
-      color: #333;
-    }
-
-    .carrossel-btn:hover {
-      background: white;
-      transform: translateY(-50%) scale(1.08);
-    }
-
+    .slide-titulo { font-size: 1.1rem; font-weight: 700; margin-bottom: .25rem; }
+    .slide-preco { font-size: 1.3rem; font-weight: 800; color: #fde68a; }
+    .slide-local { font-size: .82rem; opacity: .85; margin-top: .2rem; }
+    .carrossel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, .9); border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0, 0, 0, .25); z-index: 10; line-height: 1; color: #333; }
     .carrossel-btn.prev { left: 12px; }
     .carrossel-btn.next { right: 12px; }
+    .carrossel-dots { display: flex; justify-content: center; gap: .5rem; margin-top: .9rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .25); cursor: pointer; border: none; transition: background .2s, transform .2s; }
+    .dot.ativo { background: var(--azul); transform: scale(1.3); }
+    .carrossel-rodape { text-align: center; margin-top: 1.25rem; }
 
-    .carrossel-dots {
-      display: flex;
-      justify-content: center;
-      gap: .5rem;
-      margin-top: .9rem;
+    /* CONTATO */
+    .contato-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: start; }
+    .canais { display: flex; flex-direction: column; gap: .8rem; }
+    .canal { display: flex; align-items: center; gap: .8rem; text-decoration: none; font-weight: 700; padding: .95rem 1.2rem; border-radius: 14px; color: #fff; transition: transform var(--transition); }
+    .canal:hover { transform: translateX(6px); }
+    .c-zap { background: #128c4a; } .c-in { background: #0a66c2; } .c-gh { background: #24292f; border: 1px solid var(--borda); }
+    .c-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4); } .c-cv { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+    .contato-inner { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--radius); padding: 2rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .35rem; color: #dbe2ff; }
+    .form-group input, .form-group textarea { width: 100%; padding: .8rem 1rem; border: 1.5px solid var(--borda); border-radius: 10px; font-size: .95rem; font-family: inherit; outline: none; background: #0d1330; color: #fff; transition: border-color var(--transition), box-shadow var(--transition); }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(59, 130, 246, .2); }
+    .form-group input.erro, .form-group textarea.erro { border-color: #f87171; }
+    .form-group .erro-msg { color: #fca5a5; font-size: .78rem; margin-top: .3rem; display: none; }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .btn-enviar { background: linear-gradient(135deg, #3b82f6, #6366f1); color: #fff; border: none; padding: .85rem 2.2rem; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: transform var(--transition); }
+    .btn-enviar:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-enviar:disabled { opacity: .6; cursor: not-allowed; }
+    .msg-sucesso { display: none; background: rgba(16, 185, 129, .15); color: #6ee7b7; padding: 1rem 1.25rem; border-radius: 10px; margin-top: 1rem; font-weight: 600; border-left: 4px solid #10b981; }
+    .msg-erro-form { display: none; background: rgba(239, 68, 68, .15); color: #fca5a5; padding: 1rem 1.25rem; border-radius: 10px; margin-top: 1rem; font-weight: 600; border-left: 4px solid #ef4444; }
+
+    footer { text-align: center; padding: 2.5rem 2rem; background: #070a16; color: var(--suave); font-size: .85rem; border-top: 1px solid var(--borda); }
+    footer span { color: #93c5fd; }
+    .social-links { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem; }
+    .social-links a { color: #fff; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; background: #1a2347; transition: transform var(--transition); }
+    .social-links a.insta-link { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .social-links a:hover { transform: scale(1.15); }
+
+    @media (max-width: 900px) {
+      #inicio { grid-template-columns: 1fr; padding-top: 6.5rem; text-align: center; }
+      #inicio h1 { font-size: 2.4rem; }
+      .sub { margin-left: auto; margin-right: auto; }
+      .chips, .botoes { justify-content: center; }
+      .faixa { grid-template-columns: repeat(2, 1fr); }
+      .tech-grid, .sobre-grid, .contato-grid { grid-template-columns: 1fr; }
+      .codigo { transform: none; }
     }
-
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--cinza-borda);
-      cursor: pointer;
-      transition: background .2s, transform .2s;
-      border: none;
+    @media (max-width: 600px) {
+      nav { padding: .8rem .75rem; justify-content: center; }
+      .logo { display: none; }
+      nav ul { gap: .8rem; flex-wrap: wrap; justify-content: center; }
+      nav ul a { font-size: .78rem; }
+      .wrap { padding: 3.5rem 1.2rem; }
     }
-
-    .dot.ativo {
-      background: var(--azul);
-      transform: scale(1.3);
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-img img { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
     }
-
-    .carrossel-rodape {
-      text-align: center;
-      margin-top: 1.25rem;
-    }
-
-    .btn-ver-todos {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      background: var(--azul);
-      color: white;
-      text-decoration: none;
-      padding: .75rem 1.75rem;
-      border-radius: 10px;
-      font-size: .9rem;
-      font-weight: 700;
-      transition: background .2s, transform .2s;
-      box-shadow: 0 4px 14px rgba(26,86,219,.3);
-    }
-
-    .btn-ver-todos:hover {
-      background: var(--azul-escuro);
-      transform: translateY(-1px);
-    }
-
   </style>
 </head>
 
 <body>
 
   <nav id="navbar">
-    <div class="logo"></div>
+    <a href="#inicio" class="logo">&lt;<span>clodoaldo</span>/&gt;</a>
     <ul>
       <li><a href="#inicio">Início</a></li>
+      <li><a href="#sistemas">Sistemas</a></li>
+      <li><a href="#sites">Sites</a></li>
+      <li><a href="#tecnologias">Tecnologias</a></li>
       <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#portfolio">Portfólio</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </nav>
@@ -922,113 +311,251 @@
   <!-- INÍCIO -->
   <section id="inicio">
     <div>
-      <img src="foto-perfil.jpeg" alt="Foto de Clodoaldo Fernandes" class="hero-avatar-img">
-      <h1>Olá, sou <span>Clodoaldo Fernandes</span></h1>
-      <p>Analista e Desenvolvedor de Sistemas · Criação de Soluções Digitais</p>
-      <p>Corretor de Imóveis · CRECI 14.464-F · João Pessoa/PB</p>
-      <div class="badges">
-        <span class="badge">🖥️ Analista de Sistemas</span>
-        <span class="badge">💻 Desenvolvedor</span>
-        <span class="badge">🏠 Corretor de Imóveis</span>
-        <span class="badge">📍 Paraíba</span>
+      <span class="etiqueta">Analista e Desenvolvedor de Sistemas</span>
+      <h1>Soluções digitais <span>sob medida</span></h1>
+      <p class="sub">Crio sistemas web, sites e aplicativos para organizar e fazer crescer o seu negócio. Do levantamento das necessidades até a publicação.</p>
+      <div class="chips">
+        <span class="chip">HTML5</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+        <span class="chip">Firebase</span><span class="chip">Git</span><span class="chip">GitHub</span>
       </div>
-      <div class="hero-buttons">
-        <a href="#sobre" class="btn">Conheça meu trabalho</a>
-        <a href="sistemas/" class="btn-outline">💻 Conheça meus sistemas</a>
-        <a href="https://instagram.com/clodoaldofernandesimoveis" target="_blank" rel="noopener" class="btn-outline">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-          </svg>
-          Siga no Instagram
+      <div class="botoes">
+        <a href="#sistemas" class="btn btn-azul">💻 Ver meus sistemas</a>
+        <a href="https://wa.me/5583982001314" target="_blank" rel="noopener" class="btn btn-zap">📱 Falar no WhatsApp</a>
+        <a href="cartaovirtual/" class="btn btn-borda">📇 Cartão virtual</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="site-hero.png" alt="Ilustração 3D com painel de sistemas e cubos coloridos">
+    </div>
+  </section>
+
+  <div class="faixa reveal">
+    <div class="num"><b>5</b><span>sistemas no ar</span></div>
+    <div class="num"><b>5</b><span>sites no ar</span></div>
+    <div class="num"><b>100%</b><span>código no GitHub</span></div>
+    <div class="num"><b>PB</b><span>João Pessoa</span></div>
+  </div>
+
+  <!-- SISTEMAS -->
+  <section id="sistemas">
+    <div class="wrap">
+      <h2 class="titulo reveal">Meus sistemas</h2>
+      <div class="linha reveal"></div>
+      <p class="lead reveal">Sistemas web que funcionam no celular e no computador, direto no navegador. Teste grátis e libere a versão completa quando quiser.</p>
+
+      <div class="grid-sis reveal">
+
+        <div class="sis" style="--cor:#3b82f6">
+          <div class="sis-img"><img src="site-cliente.png" alt="Tela do sistema Cliente Fácil"></div>
+          <h3>Cliente Fácil</h3>
+          <div class="pub">Para corretores de imóveis</div>
+          <p>Clientes organizados por comprador e vendedor, temperatura do lead, ficha de visita digital e exportação em PDF.</p>
+          <div class="tags"><span class="tag">Clientes</span><span class="tag">Visitas</span><span class="tag">PDF</span></div>
+          <div class="sis-btns" style="margin-top:1.1rem">
+            <a href="cliente-facil.html" class="sbtn cheio">Testar grátis</a>
+            <a href="pro/" class="sbtn vazio">Plano PRO</a>
+          </div>
+        </div>
+
+        <div class="sis" style="--cor:#ec4899">
+          <div class="sis-img"><img src="site-estetica.png" alt="Tela do sistema Estética Fácil"></div>
+          <h3>Estética Fácil</h3>
+          <div class="pub">Para salões e profissionais de estética</div>
+          <p>Cadastro de clientes, fichas de atendimento com fotos de antes e depois, agenda e relatório de faturamento.</p>
+          <div class="tags"><span class="tag">Agenda</span><span class="tag">Fichas</span><span class="tag">Faturamento</span></div>
+          <div class="sis-btns" style="margin-top:1.1rem">
+            <a href="app/estetica-facil.html" class="sbtn cheio">Testar grátis</a>
+            <a href="comprar-ef.html" class="sbtn vazio">Versão completa</a>
+          </div>
+        </div>
+
+        <div class="sis" style="--cor:#14b8a6">
+          <div class="sis-img"><img src="site-fisio.png" alt="Tela do sistema Fisioterapia Fácil"></div>
+          <h3>Fisioterapia Fácil</h3>
+          <div class="pub">Para fisioterapeutas</div>
+          <p>Prontuário com avaliação inicial, sessões com reavaliação, gráfico da evolução da dor, agenda e financeiro.</p>
+          <div class="tags"><span class="tag">Prontuário</span><span class="tag">EVA</span><span class="tag">Agenda</span></div>
+          <div class="sis-btns" style="margin-top:1.1rem">
+            <a href="app/fisioterapia-facil.html" class="sbtn cheio">Testar grátis</a>
+            <a href="comprar-ff.html" class="sbtn vazio">Versão completa</a>
+          </div>
+        </div>
+
+        <div class="sis" style="--cor:#8b5cf6">
+          <div class="sis-img"><img src="site-loja.png" alt="Tela do sistema Loja Fácil"></div>
+          <h3>Loja Fácil</h3>
+          <div class="pub">Para lojas de cosméticos, roupas, presentes e variedades</div>
+          <p>Estoque por lote com aviso de validade, vendas no balcão e delivery, comprovante no WhatsApp e lucro do mês.</p>
+          <div class="tags"><span class="tag">Estoque</span><span class="tag">Vendas</span><span class="tag">Financeiro</span></div>
+          <div class="sis-btns" style="margin-top:1.1rem">
+            <a href="app/loja-facil.html" class="sbtn cheio">Testar grátis</a>
+            <a href="comprar-lf.html" class="sbtn vazio">Assinar o PRO</a>
+          </div>
+        </div>
+
+        <div class="sis" style="--cor:#eab308">
+          <div class="sis-img"><img src="site-profipost.png" alt="Tela do sistema ProfiPost"></div>
+          <h3>ProfiPost</h3>
+          <div class="pub">Para profissionais que postam nas redes sociais</div>
+          <p>Roteiros de Reels, Carrossel e Stories prontos, por profissão, com IA e dentro das regras do seu conselho.</p>
+          <div class="tags"><span class="tag">Reels</span><span class="tag">Carrossel</span><span class="tag">Stories</span></div>
+          <div class="sis-btns" style="margin-top:1.1rem">
+            <a href="https://profipost.com.br/" target="_blank" rel="noopener" class="sbtn cheio">Conhecer o ProfiPost</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ver-todos reveal">
+        <a href="sistemas/" class="btn btn-borda">Ver preços e detalhes de todos →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITES -->
+  <section id="sites" class="alt">
+    <div class="wrap">
+      <h2 class="titulo reveal">Sites no ar</h2>
+      <div class="linha reveal"></div>
+      <p class="lead reveal">Sites que desenvolvi do zero, com domínio próprio e prontos para o celular.</p>
+
+      <div class="grid-sites reveal">
+        <a class="site" style="--cor:#a3e635" href="https://naoesobrepace.com.br/" target="_blank" rel="noopener">
+          <div class="ico">NP</div>
+          <h3>Não é Sobre Pace</h3>
+          <small>naoesobrepace.com.br</small><br>
+          <span class="ar">NO AR</span>
+        </a>
+        <a class="site" style="--cor:#ec4899" href="https://seeladissequenao.com.br/" target="_blank" rel="noopener">
+          <div class="ico">SE</div>
+          <h3>Se Ela Disse Que Não, É Não!</h3>
+          <small>seeladissequenao.com.br</small><br>
+          <span class="ar">NO AR</span>
+        </a>
+        <a class="site" style="--cor:#3b82f6" href="https://peladadosamigosdeodilon.com.br/" target="_blank" rel="noopener">
+          <div class="ico">PA</div>
+          <h3>Pelada dos Amigos</h3>
+          <small>peladadosamigosdeodilon.com.br</small><br>
+          <span class="ar">NO AR</span>
+        </a>
+        <a class="site" style="--cor:#f472b6" href="https://andreiacostaconfeitaria.com.br/" target="_blank" rel="noopener">
+          <div class="ico">AC</div>
+          <h3>Andreia Costa Confeitaria</h3>
+          <small>andreiacostaconfeitaria.com.br</small><br>
+          <span class="ar">NO AR</span>
+        </a>
+        <a class="site" style="--cor:#60a5fa" href="https://clodoaldofernandes.com.br/">
+          <div class="ico">CF</div>
+          <h3>Clodoaldo Fernandes</h3>
+          <small>clodoaldofernandes.com.br</small><br>
+          <span class="ar">VOCÊ ESTÁ AQUI</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- SOBRE -->
-  <section id="sobre">
-    <div class="section-wrap">
-      <h2 class="section-title reveal">Sobre mim</h2>
-      <div class="section-line reveal"></div>
-      <div class="sobre-grid reveal">
-        <div class="sobre-bloco">
-          <h3>🏠 Corretor & Perito</h3>
-          <p>Com o CRECI 14.464-F, atuo como corretor de imóveis e avaliador judicial em João Pessoa/PB. Tenho
-            experiência em compra, venda, locação e laudos técnicos para processos judiciais.</p>
-          <p>Sou especialista em <strong>documentação imobiliária</strong> — análise de escrituras, matrículas,
-            certidões, inventários, usucapião e regularização de imóveis, garantindo segurança jurídica em todas as
-            transações.</p>
-          <p>Também sou empreendedor digital à frente da <strong>PropTechTemplates</strong>, loja na Etsy com templates
-            de marketing imobiliário para corretores americanos.</p>
-        </div>
-        <div class="sobre-bloco">
-          <h3>💻 Analista e Desenvolvedor de Sistemas</h3>
-          <div class="linha-esquerda">
-            <p><strong>Análise e Desenvolvimento de Sistemas</strong></p>
-            <p style="color:#666; font-size:0.88rem; margin-top:0.2rem;">Faculdade SECTRAS · 4º Semestre</p>
-            <p style="color:#666; font-size:0.88rem; margin-top:0.5rem;">Desenvolvo sites, sistemas web e soluções de
-              presença digital para negócios de qualquer setor, unindo programação com visão estratégica de mercado.</p>
+  <!-- TECNOLOGIAS -->
+  <section id="tecnologias">
+    <div class="wrap">
+      <div class="tech-grid">
+        <div class="reveal">
+          <h2 class="titulo">Tecnologias e código</h2>
+          <div class="linha"></div>
+          <p class="lead" style="margin-bottom:0">Todo o código dos meus projetos fica versionado e publicado no GitHub. Trabalho com desenvolvimento web de ponta a ponta: interface, banco de dados e publicação.</p>
+          <div class="tech-chips">
+            <span class="chip">HTML5</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+            <span class="chip">Firebase</span><span class="chip">Git</span><span class="chip">GitHub Pages</span>
+            <span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span>
           </div>
-          <div class="linha-esquerda-cinza" style="margin-top:1rem;">
-            <p><strong>Habilidades Técnicas</strong></p>
-            <div class="tags" style="margin-top:0.5rem;">
-              <span class="tag">HTML/CSS</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">Java</span>
-              <span class="tag">Python</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Git/GitHub</span>
-            </div>
+          <div style="margin-top:1.8rem">
+            <a href="https://github.com/clodoaldofernandes-blip" target="_blank" rel="noopener" class="btn btn-borda">🐙 Ver meu GitHub →</a>
+          </div>
+        </div>
+        <div class="codigo reveal">
+          <div class="pt"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
+          <div><span class="k">const</span> sistemas = [</div>
+          <div>&nbsp;&nbsp;<span class="s">'Cliente Fácil'</span>,</div>
+          <div>&nbsp;&nbsp;<span class="s">'Estética Fácil'</span>,</div>
+          <div>&nbsp;&nbsp;<span class="s">'Fisioterapia Fácil'</span>,</div>
+          <div>&nbsp;&nbsp;<span class="s">'Loja Fácil'</span>,</div>
+          <div>&nbsp;&nbsp;<span class="s">'ProfiPost'</span></div>
+          <div>];</div>
+          <div>&nbsp;</div>
+          <div><span class="y">git commit</span> -m <span class="s">"deploy"</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="alt">
+    <div class="wrap">
+      <h2 class="titulo reveal">Sobre mim</h2>
+      <div class="linha reveal"></div>
+      <div class="sobre-grid reveal">
+        <div>
+          <p>Sou <strong>analista e desenvolvedor de sistemas</strong> em formação e atuo com desenvolvimento de software, criando soluções digitais sob medida: sistemas, sites e aplicativos web.</p>
+          <p>Já desenvolvi e publiquei cinco sistemas próprios e cinco sites, sempre com o código versionado no GitHub. Gosto de entender o problema do negócio antes de escrever a primeira linha de código.</p>
+          <p>Aberto a oportunidades e a conversas sobre desenvolvimento, análise de sistemas e soluções digitais.</p>
+        </div>
+        <div>
+          <div class="caixa">
+            <h3>🎓 Formação</h3>
+            <p><strong>Análise e Desenvolvimento de Sistemas</strong><br>Faculdade SECTRAS · 4º período concluído, com o 5º e último período a partir de fevereiro de 2027.</p>
+          </div>
+          <div class="caixa">
+            <h3>🏠 Mercado imobiliário</h3>
+            <p>Paralelamente, atuo como corretor e perito de imóveis (CRECI 14.464-F) em João Pessoa/PB. Essa vivência me ajuda a entender o negócio antes de desenvolver a solução.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SERVIÇOS -->
-  <section id="servicos">
-    <div class="section-wrap">
-      <h2 class="section-title reveal">Serviços</h2>
-      <div class="section-line reveal"></div>
-      <div class="cards-grid reveal">
-        <div class="card">
-          <div class="card-icon">🏡</div>
-          <h3>Compra e Venda</h3>
-          <p>Intermediação profissional na compra e venda de imóveis residenciais e comerciais em João Pessoa e região.
-          </p>
+  <!-- FERRAMENTAS -->
+  <section id="ferramentas">
+    <div class="wrap">
+      <h2 class="titulo reveal">Ferramentas gratuitas</h2>
+      <div class="linha reveal"></div>
+      <p class="lead reveal">Ferramentas que desenvolvi e deixo abertas para quem precisar.</p>
+      <div class="grid-fer reveal">
+        <div class="fer">
+          <div class="ic">🧮</div>
+          <h3>Calculadora de Financiamento</h3>
+          <p>Simule financiamentos pelo sistema SAC ou PRICE, com tabela completa de amortização e subsídio da Caixa.</p>
+          <a href="calculadora.html">Acessar calculadora →</a>
         </div>
-        <div class="card">
-          <div class="card-icon">🔑</div>
-          <h3>Locação</h3>
-          <p>Gestão completa de locações, análise de inquilinos, contratos e acompanhamento durante toda a vigência.</p>
+        <div class="fer">
+          <div class="ic">📄</div>
+          <h3>Gerador de Contrato de Compra e Venda</h3>
+          <p>Gere contratos imobiliários com base no Código Civil, prontos para imprimir ou salvar em PDF.</p>
+          <a href="contrato-compra-venda.html">Gerar contrato →</a>
         </div>
-        <div class="card">
-          <div class="card-icon">⚖️</div>
-          <h3>Avaliação Judicial</h3>
-          <p>Perito avaliador para processos judiciais, laudos técnicos e pareceres de valor de mercado.</p>
+        <div class="fer">
+          <div class="ic">🛠️</div>
+          <h3>Central de Ferramentas</h3>
+          <p>ITBI, financiamento, contratos e outras calculadoras em um só lugar.</p>
+          <a href="ferramentas.html">Acessar ferramentas →</a>
         </div>
-        <div class="card">
-          <div class="card-icon">📄</div>
-          <h3>Documentação</h3>
-          <p>Análise de escrituras, matrículas, certidões, inventários, usucapião e regularização com segurança
-            jurídica.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">💻</div>
-          <h3>Presença Digital</h3>
-          <p>Criação de sites, landing pages, sistemas web e estratégias digitais para negócios de qualquer setor.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">📋</div>
-          <h3>Consultoria</h3>
-          <p>Orientação em investimentos imobiliários, due diligence e acompanhamento completo na negociação.</p>
-        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMÓVEIS (atividade complementar) -->
+  <section id="imoveis" class="alt">
+    <div class="wrap">
+      <h2 class="titulo reveal">Também atuo no mercado imobiliário</h2>
+      <div class="linha reveal"></div>
+      <p class="lead reveal">Corretor de imóveis e perito avaliador em João Pessoa/PB (CRECI 14.464-F).</p>
+      <div class="mini-grid reveal">
+        <div class="mini"><b>🏡 Compra e venda</b><span>Residenciais e comerciais em João Pessoa e região.</span></div>
+        <div class="mini"><b>🔑 Locação</b><span>Gestão de locações, contratos e acompanhamento.</span></div>
+        <div class="mini"><b>⚖️ Avaliação judicial</b><span>Laudos técnicos e pareceres de valor de mercado.</span></div>
+        <div class="mini"><b>📄 Documentação</b><span>Escrituras, matrículas, inventários e regularização.</span></div>
       </div>
 
       <!-- CARROSSEL DE IMÓVEIS -->
       <div class="carrossel-wrap reveal">
-
         <div class="carrossel-container" id="carrosselContainer">
           <div class="carrossel-vazio" id="carrosselVazio">
             <span>🏠</span>
@@ -1044,302 +571,7 @@
         <div class="carrossel-dots" id="carrosselDots"></div>
 
         <div class="carrossel-rodape">
-          <a href="imoveis.html" class="btn-ver-todos">🏠 Ver todos os imóveis →</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PORTFÓLIO -->
-  <section id="portfolio">
-    <div class="section-wrap">
-      <h2 class="section-title reveal">Portfólio & Ferramentas</h2>
-      <div class="section-line reveal"></div>
-      <div class="portfolio-grid reveal">
-
-        <div class="proj-card destaque">
-          <div class="proj-header">
-            <div class="proj-header-icon">💻</div>
-            <span class="selo">Novo serviço</span>
-            <h3>Desenvolvimento & Presença Digital</h3>
-          </div>
-          <div class="proj-body">
-            <p>Desenvolvo sites, sistemas web e soluções digitais para negócios, profissionais autônomos e marcas
-              pessoais de qualquer setor.</p>
-            <div class="tags">
-              <span class="tag">Sites institucionais</span>
-              <span class="tag">Landing pages</span>
-              <span class="tag">Redes sociais</span>
-              <span class="tag">Sistemas web</span>
-            </div>
-            <p style="margin-top:1rem; margin-bottom:0;">Exemplo de site entregue: <strong>Andreia Costa
-                Confeitaria</strong>, em João Pessoa/PB.</p>
-            <a href="https://andreiacostaconfeitaria.com.br" target="_blank" rel="noopener" class="proj-link dark">🍰
-              Ver o site →</a>
-          </div>
-        </div>
-
-        <div class="proj-card">
-          <div class="proj-header">
-            <div class="proj-header-icon">🧮</div>
-            <h3>Calculadora de Financiamento</h3>
-          </div>
-          <div class="proj-body">
-            <p>Simule financiamentos pelo sistema SAC ou PRICE com tabela completa de amortização e subsídio da Caixa.
-            </p>
-            <div class="tags">
-              <span class="tag">JavaScript</span>
-              <span class="tag">SAC</span>
-              <span class="tag">PRICE</span>
-              <span class="tag">Subsídio MCMV</span>
-            </div>
-            <a href="calculadora.html" class="proj-link">🧮 Acessar calculadora →</a>
-          </div>
-        </div>
-
-        <div class="proj-card">
-          <div class="proj-header" style="background:#0f172a;">
-            <div class="proj-header-icon">📄</div>
-            <span class="selo">Ferramenta profissional</span>
-            <h3>Gerador de Contrato de Compra e Venda</h3>
-          </div>
-          <div class="proj-body">
-            <p>Gere contratos de compra e venda imobiliária profissionais, com base no Código Civil, prontos para
-              imprimir ou salvar em PDF.</p>
-            <div class="tags">
-              <span class="tag">Código Civil</span>
-              <span class="tag">PDF</span>
-              <span class="tag">Imobiliário</span>
-            </div>
-            <a href="contrato-compra-venda.html" class="proj-link dark">📄 Gerar contrato →</a>
-          </div>
-        </div>
-
-        <div class="proj-card">
-          <div class="proj-header">
-            <div class="proj-header-icon">🌐</div>
-            <h3>Site Pessoal</h3>
-          </div>
-          <div class="proj-body">
-            <p>Este site! Desenvolvido com HTML, CSS e JavaScript como projeto de aprendizado e vitrine profissional.
-            </p>
-            <div class="tags">
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">GitHub Pages</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card">
-          <div class="proj-header">
-            <div class="proj-header-icon">📱</div>
-            <h3>Templates Imobiliários</h3>
-          </div>
-          <div class="proj-body">
-            <p>Templates editáveis para Instagram voltados a corretores americanos. Disponível na PropTechTemplates
-              (Etsy).</p>
-            <div class="tags">
-              <span class="tag">Canva</span>
-              <span class="tag">Design</span>
-              <span class="tag">Etsy</span>
-            </div>
-          </div>
-        </div>
-        <div class="proj-card">
-
-          <div class="proj-header">
-
-            <div class="proj-header-icon">🛠️</div>
-
-            <h3>Central de Ferramentas</h3>
-
-          </div>
-
-          <div class="proj-body">
-
-            <p>
-              Acesse todas as ferramentas imobiliárias desenvolvidas por Clodoaldo Fernandes.
-            </p>
-
-            <div class="tags">
-              <span class="tag">ITBI</span>
-              <span class="tag">Financiamento</span>
-              <span class="tag">Contratos</span>
-              <span class="tag">Calculadoras</span>
-            </div>
-
-            <a href="ferramentas.html" class="proj-link">
-              🛠️ Acessar Ferramentas →
-            </a>
-
-          </div>
-
-        </div>
-        <div class="proj-card">
-
-          <div class="proj-header">
-
-            <div class="proj-header-icon">🏠</div>
-
-            <h3>Cliente Fácil</h3>
-
-          </div>
-
-          <div class="proj-body">
-
-            <p>
-              Organize clientes, visitas e oportunidades imobiliárias diretamente pelo celular.
-            </p>
-
-            <p style="font-weight:700;color:#16a34a;margin-top:10px;">
-              🎁 Teste grátis com até 2 clientes cadastrados
-            </p>
-
-            <div class="tags">
-              <span class="tag">Clientes</span>
-              <span class="tag">Fotos</span>
-              <span class="tag">Status</span>
-              <span class="tag">Imobiliário</span>
-            </div>
-
-            <a href="cliente-facil.html" class="proj-link">
-    🎁 Testar Gratuitamente
-</a>
-
-<br><br>
-
-<a href="pro/" class="proj-link">
-    🚀 Conhecer Plano PRO
-</a>
-
-          </div>
-
-        </div>
-
-        <div class="proj-card">
-
-          <div class="proj-header">
-
-            <div class="proj-header-icon">💇</div>
-
-            <h3>Estética Fácil</h3>
-
-          </div>
-
-          <div class="proj-body">
-
-            <p>
-              Clientes, fichas de atendimento, agenda e faturamento para salões e profissionais de estética.
-            </p>
-
-            <p style="font-weight:700;color:#16a34a;margin-top:10px;">
-              🎁 Teste grátis com até 2 clientes cadastrados
-            </p>
-
-            <div class="tags">
-              <span class="tag">Clientes</span>
-              <span class="tag">Agenda</span>
-              <span class="tag">Faturamento</span>
-              <span class="tag">Estética</span>
-            </div>
-
-            <a href="app/estetica-facil.html" class="proj-link">
-              🎁 Testar Gratuitamente
-            </a>
-
-            <br><br>
-
-            <a href="comprar-ef.html" class="proj-link">
-              🛒 Comprar Versão Completa
-            </a>
-
-          </div>
-
-        </div>
-
-        <div class="proj-card">
-
-          <div class="proj-header">
-
-            <div class="proj-header-icon">🩺</div>
-
-            <h3>Fisioterapia Fácil</h3>
-
-          </div>
-
-          <div class="proj-body">
-
-            <p>
-              Prontuário com avaliação inicial, sessões, gráfico da evolução da dor, agenda e financeiro para fisioterapeutas.
-            </p>
-
-            <p style="font-weight:700;color:#16a34a;margin-top:10px;">
-              🎁 Teste grátis com até 2 pacientes cadastrados
-            </p>
-
-            <div class="tags">
-              <span class="tag">Prontuário</span>
-              <span class="tag">Sessões</span>
-              <span class="tag">Agenda</span>
-              <span class="tag">Fisioterapia</span>
-            </div>
-
-            <a href="app/fisioterapia-facil.html" class="proj-link">
-              🎁 Testar Gratuitamente
-            </a>
-
-            <br><br>
-
-            <a href="comprar-ff.html" class="proj-link">
-              🛒 Comprar Versão Completa
-            </a>
-
-          </div>
-
-        </div>
-
-        <div class="proj-card">
-
-          <div class="proj-header">
-
-            <div class="proj-header-icon">🛍️</div>
-
-            <h3>Loja Fácil</h3>
-
-          </div>
-
-          <div class="proj-body">
-
-            <p>
-              Estoque com aviso de validade, vendas no balcão e delivery, comprovante no WhatsApp e financeiro para lojas de cosméticos, roupas, presentes e variedades.
-            </p>
-
-            <p style="font-weight:700;color:#16a34a;margin-top:10px;">
-              🎁 Teste grátis com até 30 produtos cadastrados
-            </p>
-
-            <div class="tags">
-              <span class="tag">Estoque</span>
-              <span class="tag">Vendas</span>
-              <span class="tag">Financeiro</span>
-              <span class="tag">Lojas</span>
-            </div>
-
-            <a href="app/loja-facil.html" class="proj-link">
-              🎁 Testar Gratuitamente
-            </a>
-
-            <br><br>
-
-            <a href="comprar-lf.html" class="proj-link">
-              ⭐ Assinar o PRO
-            </a>
-
-          </div>
-
+          <a href="imoveis.html" class="btn btn-borda">🏠 Ver todos os imóveis →</a>
         </div>
       </div>
     </div>
@@ -1347,48 +579,57 @@
 
   <!-- CONTATO -->
   <section id="contato">
-    <div class="section-wrap">
-      <h2 class="section-title reveal">Contato</h2>
-      <div class="section-line reveal"></div>
-      <div class="contato-inner reveal">
-        <form id="formContato" novalidate>
-          <div class="form-group">
-            <label for="nome">Nome</label>
-            <input type="text" name="nome" id="nome" placeholder="Seu nome completo">
-            <span class="erro-msg" id="erroNome">Por favor, informe seu nome.</span>
-          </div>
-          <div class="form-group">
-            <label for="email">E-mail</label>
-            <input type="email" name="email" id="email" placeholder="seu@email.com">
-            <span class="erro-msg" id="erroEmail">Por favor, informe um e-mail válido.</span>
-          </div>
-          <div class="form-group">
-            <label for="mensagem">Mensagem</label>
-            <textarea name="mensagem" id="mensagem" placeholder="Como posso te ajudar?"></textarea>
-            <span class="erro-msg" id="erroMensagem">Por favor, escreva sua mensagem.</span>
-          </div>
-          <button type="submit" class="btn-enviar" id="btnEnviar">Enviar mensagem</button>
-          <div class="msg-sucesso" id="msgSucesso">✅ Mensagem enviada! Entrarei em contato em breve.</div>
-          <div class="msg-erro-form" id="msgErro">⚠️ Algo deu errado. Tente novamente ou me chame no Instagram.</div>
-        </form>
+    <div class="wrap">
+      <h2 class="titulo reveal">Vamos conversar?</h2>
+      <div class="linha reveal"></div>
+      <p class="lead reveal">Quer um site ou um sistema sob medida? Fale comigo por um dos canais ou mande uma mensagem.</p>
+      <div class="contato-grid reveal">
+        <div class="canais">
+          <a class="canal c-zap" href="https://wa.me/5583982001314" target="_blank" rel="noopener">📱 WhatsApp</a>
+          <a class="canal c-cv" href="cartaovirtual/">📇 Cartão virtual</a>
+          <a class="canal c-in" href="https://www.linkedin.com/in/clodoaldofernandes/" target="_blank" rel="noopener">💼 LinkedIn</a>
+          <a class="canal c-gh" href="https://github.com/clodoaldofernandes-blip" target="_blank" rel="noopener">🐙 GitHub</a>
+          <a class="canal c-ig" href="https://instagram.com/clodoaldofernandess" target="_blank" rel="noopener">📷 Instagram</a>
+        </div>
+        <div class="contato-inner">
+          <form id="formContato" novalidate>
+            <div class="form-group">
+              <label for="nome">Nome</label>
+              <input type="text" name="nome" id="nome" placeholder="Seu nome completo">
+              <span class="erro-msg" id="erroNome">Por favor, informe seu nome.</span>
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" name="email" id="email" placeholder="seu@email.com">
+              <span class="erro-msg" id="erroEmail">Por favor, informe um e-mail válido.</span>
+            </div>
+            <div class="form-group">
+              <label for="mensagem">Mensagem</label>
+              <textarea name="mensagem" id="mensagem" placeholder="Como posso te ajudar?"></textarea>
+              <span class="erro-msg" id="erroMensagem">Por favor, escreva sua mensagem.</span>
+            </div>
+            <button type="submit" class="btn-enviar" id="btnEnviar">Enviar mensagem</button>
+            <div class="msg-sucesso" id="msgSucesso">✅ Mensagem enviada! Entrarei em contato em breve.</div>
+            <div class="msg-erro-form" id="msgErro">⚠️ Algo deu errado. Tente novamente ou me chame no WhatsApp.</div>
+          </form>
+        </div>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="social-links">
-      <a href="https://instagram.com/clodoaldofernandesimoveis" target="_blank" rel="noopener" class="insta-link"
-        aria-label="Instagram">
+      <a href="https://instagram.com/clodoaldofernandess" target="_blank" rel="noopener" class="insta-link" aria-label="Instagram">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
           <path
             d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
         </svg>
       </a>
     </div>
-    <p>@clodoaldofernandesimóveis</p>
-    <p style="margin-top:0.5rem;">© 2026 <span>Clodoaldo Fernandes</span> · Todos os direitos reservados</p>
+    <p>@clodoaldofernandess</p>
+    <p style="margin-top:0.5rem;">© 2026 <span>Clodoaldo Fernandes</span> · Analista e Desenvolvedor de Sistemas</p>
     <p style="margin-top:0.75rem;">
-      <a href="admin/gerenciar.html" style="color:#666; text-decoration:none; font-size:0.78rem;">⚙️ Área do Desenvolvedor</a>
+      <a href="admin/gerenciar.html" style="color:#667; text-decoration:none; font-size:0.78rem;">⚙️ Área do Desenvolvedor</a>
     </p>
   </footer>
 
@@ -1402,11 +643,11 @@
 
     const navLinks = document.querySelectorAll('nav ul a');
     window.addEventListener('scroll', () => {
-      const secoes = ['inicio', 'sobre', 'servicos', 'portfolio', 'contato'];
+      const secoes = ['inicio', 'sistemas', 'sites', 'tecnologias', 'sobre', 'contato'];
       let atual = '';
       secoes.forEach(id => {
         const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 120) atual = id;
+        if (el && window.scrollY >= el.offsetTop - 140) atual = id;
       });
       navLinks.forEach(link => {
         link.classList.toggle('ativo', link.getAttribute('href') === '#' + atual);
@@ -1421,7 +662,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
 
     reveals.forEach(el => observer.observe(el));
 
@@ -1486,7 +727,7 @@
       btnEnviar.textContent = 'Enviar mensagem';
     });
 
-// ── CARROSSEL DE IMÓVEIS ──
+    // ── CARROSSEL DE IMÓVEIS ──
     let carrosselIndex = 0;
     let carrosselTotal = 0;
     let carrosselTimer;
