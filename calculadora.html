@@ -318,13 +318,23 @@
           <p class="dica">É a renda que define se o cliente se encaixa no Minha Casa Minha Vida e em qual faixa.</p>
         </div>
 
-        <div class="form-group" id="grupoSubsidio" style="display:none;">
-          <label class="t">Subsídio informado pela Caixa <span>(R$)</span></label>
-          <div class="input-wrap">
-            <span class="prefix">R$</span>
-            <input type="text" id="subsidio" placeholder="0,00" inputmode="numeric">
+        <div id="grupoSubsidio" style="display:none;">
+          <div class="form-group">
+            <label class="t">O cliente tem dependente?</label>
+            <div class="radio-group">
+              <label class="radio-option" id="labelDepSim"><input type="radio" name="dep" value="sim" onchange="selecionarRadio('dep','Sim')"> ✓ Sim</label>
+              <label class="radio-option selecionado" id="labelDepNao"><input type="radio" name="dep" value="nao" checked onchange="selecionarRadio('dep','Nao')"> ✗ Não</label>
+            </div>
+            <p class="dica">Nessa faixa o sistema <b>estima o subsídio</b> sozinho, pela renda, pelo tipo do imóvel e pelos dependentes.</p>
           </div>
-          <p class="dica" id="dicaSubsidio"></p>
+          <div class="form-group">
+            <label class="t">Já tem o valor do subsídio da Caixa? <span>(opcional)</span></label>
+            <div class="input-wrap">
+              <span class="prefix">R$</span>
+              <input type="text" id="subsidio" placeholder="deixe em branco para estimar" inputmode="numeric">
+            </div>
+            <p class="dica">Se a Caixa já informou o valor ao cliente, digite aqui para usar o número oficial no lugar da estimativa.</p>
+          </div>
         </div>
 
         <div class="form-group">
@@ -438,12 +448,25 @@
     // Minha Casa Minha Vida (regras em vigor desde abril/2026)
     // taxa = valor mais alto da faixa de juros (estimativa conservadora)
     const MCMV = [
-      { faixa: 1, rendaMax: 3200,  tetoImovel: 275000, taxa: 5.25,  cota: 0.80, subsidio: true  },
+      { faixa: 1, rendaMax: 3200,  tetoImovel: 275000, taxa: 4.75,  cota: 0.80, subsidio: true  },
       { faixa: 2, rendaMax: 5000,  tetoImovel: 275000, taxa: 7.00,  cota: 0.80, subsidio: true  },
       { faixa: 3, rendaMax: 9600,  tetoImovel: 400000, taxa: 8.16,  cota: 0.80, subsidio: false },
       { faixa: 4, rendaMax: 13000, tetoImovel: 600000, taxa: 10.50, cota: 0.80, subsidio: false }
     ];
     const SUBSIDIO_MAX = 55000;
+    // Calibrado com simulações reais da Caixa (João Pessoa, FGTS, com dependente): renda R$ 2.500 → subsídio R$ 20.817 (imóvel novo/planta).
+    // Imóvel usado: cerca de 50% do valor do novo. Acima dessa renda o valor cai até zero no teto da Faixa 2. Sempre ESTIMATIVA.
+    const SUBSIDIO_CALIB = { renda: 2500, valorNovo: 20817, fatorUsado: 0.5, rendaZero: 5000 };
+
+    function estimarSubsidio(d, faixa) {
+      if (!faixa || !faixa.subsidio || !d.dependente) return 0;
+      if (d.imovel > faixa.tetoImovel) return 0;
+      const c = SUBSIDIO_CALIB;
+      let v = d.renda <= c.renda ? c.valorNovo : c.valorNovo * Math.max(0, (c.rendaZero - d.renda) / (c.rendaZero - c.renda));
+      if (!d.novo) v *= c.fatorUsado;
+      v = Math.min(v, SUBSIDIO_MAX, Math.max(0, d.imovel - d.entrada));
+      return Math.round(v);
+    }
 
     // Bancos (crédito imobiliário comum, SBPE)
     const BANCOS = [
@@ -479,7 +502,7 @@
     }
 
     function selecionarRadio(grupo, valor) {
-      const nomes = { novo: 'Novo', fgts: 'Fgts' };
+      const nomes = { novo: 'Novo', fgts: 'Fgts', dep: 'Dep' };
       const g = nomes[grupo];
       document.getElementById('label' + g + 'Sim').classList.toggle('selecionado', valor === 'Sim');
       document.getElementById('label' + g + 'Nao').classList.toggle('selecionado', valor === 'Nao');
@@ -539,7 +562,7 @@
         const op = {
           id: 'mcmv' + faixa.faixa,
           nome: 'Caixa — Minha Casa Minha Vida, Faixa ' + faixa.faixa,
-          taxa: faixa.taxa, cotaSac: faixa.cota, cotaPrice: faixa.cota,
+          taxa: faixa.taxa - ((d.fgts && faixa.subsidio) ? 0.5 : 0), cotaSac: faixa.cota, cotaPrice: faixa.cota,
           subsidio: faixa.subsidio ? d.subsidio : 0, mcmv: true
         };
         if (d.imovel > faixa.tetoImovel) {
@@ -607,7 +630,7 @@
         const cabe = (op.sacOk && op.cabeSac) || (op.priceOk && op.cabePrice);
         renda = cabe ? '<span class="selo ok">Cabe na renda (30%)</span>' : '<span class="selo no">Acima de 30% da renda</span>';
       }
-      const sub = op.subsidio > 0 ? ` · subsídio ${rs(op.subsidio)}` : '';
+      const sub = op.subsidio > 0 ? ` · subsídio ${rs(op.subsidio)}${d.subsidioEstimado ? ' (estimado)' : ''}` : '';
       return `<div class="opcao${melhor ? ' melhor' : ''}${ULTIMO && ULTIMO.selecionada === op.id ? ' selecionada' : ''}" id="op-${op.id}">
         <div class="opcao-topo">
           <div><div class="opcao-nome">${op.nome}</div><div class="opcao-taxa">${fmt(op.taxa)}% ao ano · financia ${rs(op.financiado)}${sub}</div></div>
@@ -628,7 +651,8 @@
         renda: parseBR(document.getElementById('renda').value),
         novo: document.querySelector('input[name="novo"]:checked').value === 'sim',
         fgts: document.querySelector('input[name="fgts"]:checked').value === 'sim',
-        subsidio: Math.min(parseBR(document.getElementById('subsidio').value), SUBSIDIO_MAX),
+        dependente: document.querySelector('input[name="dep"]:checked').value === 'sim',
+        subsidioManual: Math.min(parseBR(document.getElementById('subsidio').value), SUBSIDIO_MAX),
         taxaPropria: parseBR(document.getElementById('taxaPropria').value)
       };
 
@@ -639,8 +663,10 @@
       registrarUso();
       salvarCorretor();
 
-      const ops = montarOpcoes(d);
       const faixa = faixaMcmv(d.renda);
+      d.subsidioEstimado = !(d.subsidioManual > 0);
+      d.subsidio = d.subsidioEstimado ? estimarSubsidio(d, faixa) : d.subsidioManual;
+      const ops = montarOpcoes(d);
       const disponiveis = ops.filter(o => o.disponivel);
       const melhorId = disponiveis.length ? disponiveis[0].id : null;
       ULTIMO = { d, ops, selecionada: melhorId };
@@ -662,9 +688,17 @@
       } else {
         info.style.display = 'block';
         let t = '🎯 Com essa renda, o cliente se encaixa na <b>Faixa ' + faixa.faixa + '</b> do Minha Casa Minha Vida (renda até ' + rs(faixa.rendaMax) + ', imóvel até ' + rs(faixa.tetoImovel) + ').';
-        if (faixa.subsidio) t += d.subsidio > 0
-          ? ' Cálculo feito com o <b>subsídio informado de ' + rs(d.subsidio) + '</b>.'
-          : ' Essa faixa pode ter <b>subsídio direto (até ' + rs(SUBSIDIO_MAX) + ')</b>, que reduz o valor financiado. O valor depende do perfil do cliente: digite o valor informado pela Caixa no campo <b>Subsídio</b> e calcule de novo.';
+        if (faixa.subsidio) {
+          if (!d.subsidioEstimado) {
+            t += ' Cálculo feito com o <b>subsídio informado de ' + rs(d.subsidio) + '</b>.';
+          } else if (d.subsidio > 0) {
+            t += ' <b>Subsídio estimado: ' + rs(d.subsidio) + '</b> (' + (d.novo ? 'imóvel novo' : 'imóvel usado') + ', com dependente). É uma <b>estimativa</b> baseada em simulações reais da Caixa: o valor oficial só a Caixa confirma.';
+          } else if (!d.dependente) {
+            t += ' Essa faixa pode ter <b>subsídio direto (até ' + rs(SUBSIDIO_MAX) + ')</b>. Sem dependente, o valor precisa ser <b>confirmado na Caixa</b>: o cálculo abaixo está <b>sem subsídio</b>.';
+          } else if (d.imovel > faixa.tetoImovel) {
+            t += ' Imóvel acima do teto da faixa: sem subsídio.';
+          }
+        }
         info.innerHTML = t;
       }
 
@@ -729,10 +763,7 @@
       const grupo = document.getElementById('grupoSubsidio');
       const mostra = !!(faixa && faixa.subsidio);
       grupo.style.display = mostra ? 'block' : 'none';
-      if (!mostra) { document.getElementById('subsidio').value = ''; return; }
-      document.getElementById('dicaSubsidio').textContent = faixa.faixa === 1
-        ? 'Faixa 1: o subsídio pode chegar a R$ 55 mil, conforme renda, região e composição familiar. Digite o valor que a Caixa informou ao cliente.'
-        : 'Faixa 2: o subsídio diminui conforme a renda sobe e varia por região e composição familiar. Digite o valor que a Caixa informou ao cliente.';
+      if (!mostra) document.getElementById('subsidio').value = '';
     }
     document.getElementById('prazoRange').addEventListener('input', function () {
       const meses = +this.value;
@@ -781,8 +812,10 @@
       document.getElementById('prazoAnos').textContent = '30 anos';
       document.querySelector('input[name="novo"][value="nao"]').checked = true;
       document.querySelector('input[name="fgts"][value="nao"]').checked = true;
+      document.querySelector('input[name="dep"][value="nao"]').checked = true;
       selecionarRadio('novo', 'Nao');
       selecionarRadio('fgts', 'Nao');
+      selecionarRadio('dep', 'Nao');
       document.getElementById('resultadoVazio').style.display = 'flex';
       document.getElementById('resultadoValores').style.display = 'none';
       document.getElementById('tabelasSecao').style.display = 'none';
