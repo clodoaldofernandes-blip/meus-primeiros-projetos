@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora de Financiamento — Clodoaldo Fernandes</title>
+  <title>Financia Fácil — Simulador de Financiamento Imobiliário</title>
+  <meta name="description" content="Informe o valor do imóvel, a entrada e a renda. O sistema compara bancos e modalidades e calcula SAC e PRICE automaticamente.">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -19,6 +20,7 @@
       --sombra: 0 8px 32px rgba(26,86,219,0.12);
       --verde: #059669;
       --vermelho: #e53e3e;
+      --laranja: #f97316;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,735 +42,353 @@
       align-items: center;
     }
 
-    .logo { font-size: 1.2rem; font-weight: 800; color: var(--azul); }
+    .logo { font-size: 1.2rem; font-weight: 800; color: var(--laranja); }
+    .logo span { color: var(--azul); }
 
-    header a {
-      color: var(--azul);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: opacity 0.2s;
-    }
-
+    header a { color: var(--azul); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: opacity 0.2s; }
     header a:hover { opacity: 0.7; }
 
-    .container {
-      max-width: 960px;
-      margin: 3rem auto;
-      padding: 0 1.5rem 3rem;
-    }
+    .container { max-width: 1040px; margin: 2.5rem auto; padding: 0 1.5rem 3rem; }
 
-    .page-title {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
+    .page-title { text-align: center; margin-bottom: 2.2rem; }
+    .page-title h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .page-title h1 span { color: var(--laranja); }
+    .page-title p { color: var(--cinza-texto); font-size: 0.95rem; max-width: 560px; margin: 0 auto; line-height: 1.5; }
 
-    .page-title h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.4rem;
-    }
+    .calc-grid { display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; align-items: start; }
 
-    .page-title h1 span { color: var(--azul); }
-    .page-title p { color: var(--cinza-texto); font-size: 0.95rem; }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    @media (max-width: 660px) {
+    @media (max-width: 860px) {
       .calc-grid { grid-template-columns: 1fr; }
-      .tabelas-grid { grid-template-columns: 1fr !important; }
       .page-title h1 { font-size: 1.5rem; }
-      .parcelas-grid { grid-template-columns: 1fr !important; }
+      .tabelas-grid { grid-template-columns: 1fr !important; }
     }
 
-    .card {
-      background: var(--branco);
-      border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: var(--sombra);
-      border: 1px solid var(--cinza-borda);
+    .card { background: var(--branco); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--sombra); border: 1px solid var(--cinza-borda); }
+    .card h2 { font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--preto); }
+
+    .separador { border: none; border-top: 1px dashed var(--cinza-borda); margin: 1.2rem 0; }
+
+    .subsecao { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--azul); margin-bottom: 0.9rem; }
+
+    .form-group { margin-bottom: 1.05rem; }
+    .form-group label.t { display: block; font-size: 0.83rem; font-weight: 600; color: #333; margin-bottom: 0.35rem; }
+    .form-group label.t span { color: var(--cinza-texto); font-weight: 400; }
+
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .prefix { position: absolute; left: 0.85rem; font-size: 0.85rem; font-weight: 600; color: var(--cinza-texto); pointer-events: none; z-index: 1; }
+
+    .form-group input[type="text"], .form-group input[type="number"], .form-group input[type="tel"] {
+      width: 100%; padding: 0.72rem 1rem 0.72rem 2.4rem; border: 1.5px solid var(--cinza-borda); border-radius: 9px;
+      font-size: 0.92rem; font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; outline: none; background: #fafafa; appearance: none;
     }
+    .form-group input.sem-prefix { padding-left: 1rem; }
+    .form-group input:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(26,86,219,0.1); background: var(--branco); }
 
-    .card h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-      color: var(--preto);
-    }
-
-    .separador {
-      border: none;
-      border-top: 1px dashed var(--cinza-borda);
-      margin: 1.25rem 0;
-    }
-
-    .subsecao {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--azul);
-      margin-bottom: 1rem;
-    }
-
-    .form-group { margin-bottom: 1.1rem; }
-
-    .form-group label {
-      display: block;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: #333;
-      margin-bottom: 0.35rem;
-    }
-
-    .form-group label span {
-      color: var(--cinza-texto);
-      font-weight: 400;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .prefix {
-      position: absolute;
-      left: 0.85rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--cinza-texto);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .form-group input[type="text"],
-    .form-group input[type="number"],
-    .form-group select {
-      width: 100%;
-      padding: 0.72rem 1rem 0.72rem 2.4rem;
-      border: 1.5px solid var(--cinza-borda);
-      border-radius: 9px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
-      background: #fafafa;
-      appearance: none;
-    }
-
-    .form-group input.sem-prefix,
-    .form-group select.sem-prefix {
-      padding-left: 1rem;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus {
-      border-color: var(--azul);
-      box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
-      background: var(--branco);
-    }
-
-    .radio-group {
-      display: flex;
-      gap: 0.75rem;
-      margin-top: 0.25rem;
-    }
-
+    .radio-group { display: flex; gap: 0.75rem; margin-top: 0.25rem; }
     .radio-option {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.6rem;
-      border: 1.5px solid var(--cinza-borda);
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--cinza-texto);
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-      user-select: none;
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.6rem;
+      border: 1.5px solid var(--cinza-borda); border-radius: 9px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      color: var(--cinza-texto); transition: border-color 0.2s, color 0.2s, background 0.2s; user-select: none;
     }
-
     .radio-option input { display: none; }
-
-    .radio-option.selecionado {
-      border-color: var(--azul);
-      color: var(--azul);
-      background: var(--azul-claro);
-    }
+    .radio-option.selecionado { border-color: var(--azul); color: var(--azul); background: var(--azul-claro); }
 
     .range-wrap { margin-top: 0.4rem; }
+    input[type="range"] { width: 100%; accent-color: var(--azul); cursor: pointer; height: 4px; }
+    .range-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--cinza-texto); margin-top: 0.2rem; }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--azul);
-      cursor: pointer;
-      height: 4px;
-    }
-
-    .range-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--cinza-texto);
-      margin-top: 0.2rem;
-    }
+    details.avancado { margin-top: 0.4rem; border: 1px dashed var(--cinza-borda); border-radius: 10px; padding: 0.7rem 0.9rem; }
+    details.avancado summary { cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--cinza-texto); }
+    details.avancado[open] summary { margin-bottom: 0.9rem; color: var(--azul); }
+    .dica { font-size: 0.72rem; color: var(--cinza-texto); margin-top: 0.3rem; line-height: 1.4; }
 
     .btn-calcular {
-      width: 100%;
-      background: var(--azul);
-      color: var(--branco);
-      border: none;
-      padding: 0.9rem;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 0.75rem;
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 14px rgba(26,86,219,0.3);
-      font-family: inherit;
+      width: 100%; background: var(--azul); color: var(--branco); border: none; padding: 0.9rem; border-radius: 10px;
+      font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 0.75rem;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 14px rgba(26,86,219,0.3); font-family: inherit;
     }
-
-    .btn-calcular:hover {
-      background: var(--azul-escuro);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(26,86,219,0.4);
-    }
+    .btn-calcular:hover { background: var(--azul-escuro); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,86,219,0.4); }
 
     .btn-imprimir {
-      width: 100%;
-      background: #0f172a;
-      color: var(--branco);
-      border: none;
-      padding: 0.9rem;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 0.6rem;
-      transition: background 0.2s, transform 0.2s;
-      font-family: inherit;
-      display: none;
+      width: 100%; background: #0f172a; color: var(--branco); border: none; padding: 0.9rem; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 0.6rem; transition: background 0.2s, transform 0.2s; font-family: inherit; display: none;
     }
-
-    .btn-imprimir:hover {
-      background: #1e293b;
-      transform: translateY(-2px);
-    }
+    .btn-imprimir:hover { background: #1e293b; transform: translateY(-2px); }
 
     .btn-limpar {
-      width: 100%;
-      background: transparent;
-      color: var(--cinza-texto);
-      border: 1.5px solid var(--cinza-borda);
-      padding: 0.72rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 0.6rem;
-      transition: border-color 0.2s, color 0.2s;
-      font-family: inherit;
+      width: 100%; background: transparent; color: var(--cinza-texto); border: 1.5px solid var(--cinza-borda); padding: 0.72rem;
+      border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; margin-top: 0.6rem; transition: border-color 0.2s, color 0.2s; font-family: inherit;
     }
-
     .btn-limpar:hover { border-color: var(--azul); color: var(--azul); }
 
-    .resultado-card {
-      background: var(--branco);
-      border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: var(--sombra);
-      border: 1px solid var(--cinza-borda);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
+    .resultado-card { background: var(--branco); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--sombra); border: 1px solid var(--cinza-borda); }
+    .resultado-card h2 { font-size: 1rem; font-weight: 700; color: var(--preto); margin-bottom: 1rem; }
 
-    .resultado-card h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--preto);
-    }
-
-    .resultado-vazio {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #bbb;
-      padding: 2rem 0;
-    }
-
+    .resultado-vazio { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #aaa; padding: 3rem 0; }
     .resultado-vazio .icone { font-size: 2.5rem; margin-bottom: 0.75rem; }
-    .resultado-vazio p { font-size: 0.88rem; line-height: 1.6; }
+    .resultado-vazio p { font-size: 0.88rem; line-height: 1.6; max-width: 340px; }
 
-    .resultado-valores { display: none; flex-direction: column; gap: 0.75rem; }
+    #resultadoValores { display: none; flex-direction: column; gap: 0.9rem; }
 
-    .parcelas-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-    }
+    .resumo-linha { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.82rem; color: var(--cinza-texto); padding-bottom: 0.8rem; border-bottom: 1px solid #f3f4f6; }
+    .resumo-linha b { color: var(--preto); }
 
-    .parcela-box {
-      border-radius: 10px;
-      padding: 1rem;
-      text-align: center;
-      color: var(--branco);
-    }
+    .faixa-info { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.8rem; color: #9a3412; line-height: 1.5; }
+    .faixa-info b { color: #7c2d12; }
 
-    .parcela-box.sac { background: var(--azul); }
-    .parcela-box.price { background: #0f172a; }
+    .opcao { border: 1.5px solid var(--cinza-borda); border-radius: 12px; padding: 1rem 1.1rem; background: #fff; }
+    .opcao.melhor { border-color: var(--laranja); background: #fffaf5; box-shadow: 0 4px 18px rgba(249,115,22,0.15); }
+    .opcao.indisp { background: #f9fafb; color: #888; }
+    .opcao.selecionada { outline: 3px solid rgba(26,86,219,0.25); }
 
-    .parcela-box .sistema-nome {
-      font-size: 0.7rem;
-      font-weight: 700;
-      opacity: 0.8;
-      margin-bottom: 0.2rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
+    .opcao-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; flex-wrap: wrap; }
+    .opcao-nome { font-weight: 800; font-size: 0.95rem; color: var(--preto); }
+    .opcao.indisp .opcao-nome { color: #777; }
+    .opcao-taxa { font-size: 0.78rem; color: var(--cinza-texto); margin-top: 0.15rem; }
 
-    .parcela-box .label { font-size: 0.72rem; opacity: 0.75; margin-bottom: 0.2rem; }
-    .parcela-box .valor { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px; }
-    .parcela-box .sub { font-size: 0.68rem; opacity: 0.75; margin-top: 0.2rem; }
+    .selo { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; padding: 0.25rem 0.6rem; border-radius: 20px; white-space: nowrap; }
+    .selo.melhor { background: var(--laranja); color: #fff; }
+    .selo.ok { background: #d1fae5; color: #065f46; }
+    .selo.no { background: #fee2e2; color: #991b1b; }
 
-    .subsidio-box {
-      background: #d1fae5;
-      border: 1px solid #6ee7b7;
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-    }
+    .parcelas-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
+    .pbox { border-radius: 10px; padding: 0.7rem 0.8rem; color: #fff; }
+    .pbox.sac { background: var(--azul); }
+    .pbox.price { background: #0f172a; }
+    .pbox.off { background: #e5e7eb; color: #6b7280; }
+    .pbox .n { font-size: 0.66rem; font-weight: 700; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; }
+    .pbox .v { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.4px; margin-top: 0.1rem; }
+    .pbox .s { font-size: 0.68rem; opacity: 0.85; margin-top: 0.1rem; line-height: 1.3; }
 
-    .subsidio-box .titulo { font-size: 0.78rem; font-weight: 700; color: #065f46; margin-bottom: 0.4rem; }
-    .subsidio-box .valor { font-size: 1.5rem; font-weight: 800; color: #059669; }
-    .subsidio-box .obs { font-size: 0.72rem; color: #065f46; margin-top: 0.3rem; }
+    .opcao-rodape { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; font-size: 0.76rem; color: var(--cinza-texto); }
+    .btn-ver { background: var(--azul-claro); color: var(--azul); border: none; border-radius: 8px; padding: 0.45rem 0.8rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .btn-ver:hover { background: #d6e4fd; }
 
-    .resultado-linha {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid #f3f4f6;
-      font-size: 0.87rem;
-    }
+    .aviso { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.76rem; color: #92400e; line-height: 1.5; }
 
-    .resultado-linha:last-child { border-bottom: none; }
-    .resultado-linha .nome { color: var(--cinza-texto); }
-    .resultado-linha .numero { font-weight: 700; color: var(--preto); }
-    .resultado-linha .numero.destaque { color: var(--azul); }
-    .resultado-linha .numero.verde { color: var(--verde); }
-    .resultado-linha .numero.alerta { color: var(--vermelho); }
-
-    .comparativo {
-      background: var(--cinza-fundo);
-      border-radius: 10px;
-      padding: 1rem;
-      border: 1px solid var(--cinza-borda);
-    }
-
-    .comparativo .titulo { font-size: 0.78rem; font-weight: 700; color: #333; margin-bottom: 0.75rem; }
-
-    .comp-linha {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .comp-linha .item { text-align: center; }
-    .comp-linha .item.label-col { text-align: left; color: var(--cinza-texto); }
-    .comp-linha .item.sac-col { color: var(--azul); font-weight: 700; }
-    .comp-linha .item.price-col { color: #0f172a; font-weight: 700; }
-    .comp-linha.header .item { font-weight: 700; color: #333; border-bottom: 1px solid var(--cinza-borda); padding-bottom: 0.3rem; margin-bottom: 0.3rem; }
-
-    .aviso {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      font-size: 0.77rem;
-      color: #92400e;
-      line-height: 1.5;
-    }
-
-    .tabelas-secao {
-      margin-top: 1.5rem;
-      display: none;
-    }
-
+    .tabelas-secao { margin-top: 1.5rem; display: none; }
     .tabelas-titulo { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--preto); }
-
-    .tabelas-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .tabela-wrap {
-      background: var(--branco);
-      border-radius: var(--radius);
-      box-shadow: var(--sombra);
-      border: 1px solid var(--cinza-borda);
-      overflow: hidden;
-    }
-
-    .tabela-header {
-      padding: 0.9rem 1.25rem;
-      border-bottom: 1px solid var(--cinza-borda);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
+    .tabelas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .tabela-wrap { background: var(--branco); border-radius: var(--radius); box-shadow: var(--sombra); border: 1px solid var(--cinza-borda); overflow: hidden; }
+    .tabela-header { padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--cinza-borda); display: flex; justify-content: space-between; align-items: center; }
     .tabela-header h3 { font-size: 0.88rem; font-weight: 700; }
     .tabela-header.sac h3 { color: var(--azul); }
     .tabela-header.price h3 { color: #0f172a; }
     .tabela-header span { font-size: 0.75rem; color: var(--cinza-texto); }
-
     .tabela-scroll { overflow-x: auto; max-height: 400px; overflow-y: auto; }
-
     table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-
-    th {
-      background: var(--cinza-fundo);
-      padding: 0.6rem 0.75rem;
-      text-align: left;
-      font-weight: 700;
-      color: #333;
-      border-bottom: 1px solid var(--cinza-borda);
-      white-space: nowrap;
-      position: sticky;
-      top: 0;
-    }
-
-    td {
-      padding: 0.5rem 0.75rem;
-      border-bottom: 1px solid #f3f4f6;
-      color: #444;
-      white-space: nowrap;
-    }
-
+    th { background: var(--cinza-fundo); padding: 0.6rem 0.75rem; text-align: left; font-weight: 700; color: #333; border-bottom: 1px solid var(--cinza-borda); white-space: nowrap; position: sticky; top: 0; }
+    td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #f3f4f6; color: #444; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f9fafb; }
-
     td.parcela-num { color: var(--cinza-texto); font-size: 0.75rem; }
     td.juros-col { color: var(--vermelho); }
     td.amort-col { color: var(--verde); }
     td.saldo-col { color: var(--azul); font-weight: 600; }
 
+    @media (max-width: 520px) {
+      .parcelas-duas { grid-template-columns: 1fr; }
+      .card, .resultado-card { padding: 1.25rem; }
+      .container { padding: 0 1rem 2.5rem; }
+    }
+
     .rodape-calc { text-align: center; margin-top: 2rem; }
     .rodape-calc a { color: var(--azul); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
     .rodape-calc a:hover { text-decoration: underline; }
+    .ref-taxas { text-align: center; font-size: 0.74rem; color: #888; margin-top: 1.2rem; line-height: 1.5; }
 
-    /* ── CSS DE IMPRESSÃO ── */
+    .print-cabecalho { display: none; }
+
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-
       body { background: white !important; font-size: 11px; }
-
-      header, .card, .btn-calcular, .btn-limpar, .btn-imprimir, .rodape-calc { display: none !important; }
-
+      header, .card, .btn-ver, .btn-imprimir, .rodape-calc, .page-title, .ref-taxas, .opcao.indisp { display: none !important; }
       .container { margin: 0; padding: 0; max-width: 100%; }
-
       .print-cabecalho { display: block !important; }
-
-      .calc-grid { display: none !important; }
-
-      .resultado-card {
-        box-shadow: none !important;
-        border: 1px solid #ddd !important;
-        border-radius: 8px !important;
-        padding: 1rem !important;
-        margin-bottom: 1rem;
-        page-break-inside: avoid;
-      }
-
-      .resultado-valores { display: flex !important; }
-
+      .calc-grid { display: block !important; }
+      .resultado-card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      .resultado-card h2 { display: none; }
+      #resultadoValores { display: flex !important; }
       .resultado-vazio { display: none !important; }
-
-      .parcelas-grid {
-        grid-template-columns: 1fr 1fr !important;
-      }
-
-      .parcela-box.sac { background: #1a56db !important; color: white !important; }
-      .parcela-box.price { background: #0f172a !important; color: white !important; }
-
-      .subsidio-box { background: #d1fae5 !important; border: 1px solid #6ee7b7 !important; }
-
-      .tabelas-secao { display: block !important; margin-top: 1rem; }
-
+      .opcao { page-break-inside: avoid; box-shadow: none !important; padding: 0.6rem 0.8rem; }
+      .pbox.sac { background: #1a56db !important; color: #fff !important; }
+      .pbox.price { background: #0f172a !important; color: #fff !important; }
+      .tabelas-secao { display: block !important; margin-top: 1rem; page-break-before: always; }
       .tabelas-grid { grid-template-columns: 1fr 1fr !important; gap: 0.75rem !important; }
-
-      .tabela-wrap {
-        box-shadow: none !important;
-        border: 1px solid #ddd !important;
-        border-radius: 6px !important;
-        page-break-inside: avoid;
-      }
-
+      .tabela-wrap { box-shadow: none !important; border: 1px solid #ddd !important; border-radius: 6px !important; }
       .tabela-scroll { max-height: none !important; overflow: visible !important; }
-
-      .tabela-header.sac h3 { color: #1a56db !important; }
-      .tabela-header.price h3 { color: #0f172a !important; }
-
       th { background: #f8faff !important; }
-
-      td.juros-col { color: #e53e3e !important; }
-      td.amort-col { color: #059669 !important; }
-      td.saldo-col { color: #1a56db !important; }
-
-      .comparativo { background: #f8faff !important; border: 1px solid #e5e7eb !important; }
-
-      .aviso { background: #fffbeb !important; border: 1px solid #fde68a !important; }
-
-      .comp-linha .item.sac-col { color: #1a56db !important; }
-      .comp-linha .item.price-col { color: #0f172a !important; }
-
-      .page-title { margin-bottom: 1rem; }
-      .page-title h1 { font-size: 1.4rem; }
     }
   </style>
 </head>
 <body>
 
   <!-- BLOQUEIO DE LIMITE -->
-<div id="bloqueioOverlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.75); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
-  <div style="background:white; border-radius:16px; padding:2.5rem; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.3);">
-    <div style="font-size:3rem; margin-bottom:1rem;">🔒</div>
-    <h2 style="font-size:1.3rem; font-weight:800; color:#111; margin-bottom:.5rem;">Limite gratuito atingido</h2>
-    <p style="color:#555; font-size:.9rem; line-height:1.6; margin-bottom:1.5rem;">Você usou suas <strong>2 simulações gratuitas</strong> da Calculadora de Financiamento.<br><br>Para continuar usando sem limites, adquira o <strong>Pacote PRO</strong>.</p>
-    <a href="https://wa.me/5583982001314?text=Olá Clodoaldo! Quero acesso ilimitado às ferramentas imobiliárias."
-       target="_blank"
-       style="display:inline-flex; align-items:center; gap:.5rem; background:#25d366; color:white; text-decoration:none; padding:.85rem 1.75rem; border-radius:10px; font-weight:700; font-size:.95rem; margin-bottom:.75rem; width:100%; justify-content:center;">
-      📱 Falar no WhatsApp
-    </a>
-    <a href="pro/"
-       style="display:inline-flex; align-items:center; justify-content:center; gap:.5rem; background:#e8f0fe; color:#1a56db; text-decoration:none; padding:.75rem 1.75rem; border-radius:10px; font-weight:700; font-size:.88rem; width:100%;">
-      ⭐ Ver plano PRO
-    </a>
-    <p style="margin-top:1rem; font-size:.75rem; color:#aaa;">Clodoaldo Fernandes · CRECI 14.464-F</p>
+  <div id="bloqueioOverlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.75); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
+    <div style="background:white; border-radius:16px; padding:2.5rem; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.3);">
+      <div style="font-size:3rem; margin-bottom:1rem;">🔒</div>
+      <h2 style="font-size:1.3rem; font-weight:800; color:#111; margin-bottom:.5rem;">Limite gratuito atingido</h2>
+      <p style="color:#555; font-size:.9rem; line-height:1.6; margin-bottom:1.5rem;">Você usou suas <strong>2 simulações gratuitas</strong> do <strong>Financia Fácil</strong>.<br><br>Para continuar usando sem limites, fale comigo no WhatsApp.</p>
+      <a href="https://wa.me/5583982001314?text=Olá Clodoaldo! Quero acesso ilimitado ao Financia Fácil."
+         target="_blank"
+         style="display:inline-flex; align-items:center; gap:.5rem; background:#25d366; color:white; text-decoration:none; padding:.85rem 1.75rem; border-radius:10px; font-weight:700; font-size:.95rem; margin-bottom:.75rem; width:100%; justify-content:center;">
+        📱 Falar no WhatsApp
+      </a>
+      <p style="margin-top:1rem; font-size:.75rem; color:#aaa;">Clodoaldo Fernandes · Analista e Desenvolvedor de Sistemas</p>
+    </div>
   </div>
-</div>
 
   <header>
-    <div class="logo"></div>
+    <div class="logo">Financia <span>Fácil</span></div>
     <a href="index.html">← Voltar ao site</a>
   </header>
 
   <!-- CABEÇALHO SÓ APARECE NA IMPRESSÃO -->
-  <div class="print-cabecalho" style="display:none; padding:1rem 0 0.5rem; border-bottom:2px solid #1a56db; margin-bottom:1rem;">
+  <div class="print-cabecalho" style="padding:1rem 0 0.5rem; border-bottom:2px solid #1a56db; margin-bottom:1rem;">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <div>
-        <div style="font-size:1.1rem; font-weight:800; color:#1a56db;">Clodoaldo Fernandes</div>
-        <div style="font-size:0.78rem; color:#555;">Corretor de Imóveis · CRECI 14.464-F · João Pessoa/PB</div>
+        <div style="font-size:1.1rem; font-weight:800; color:#1a56db;" id="printNome">Simulação de Financiamento</div>
+        <div style="font-size:0.78rem; color:#555;" id="printContato"></div>
       </div>
       <div style="text-align:right; font-size:0.75rem; color:#555;">
         <div>Simulação de Financiamento Imobiliário</div>
         <div id="dataImpressao"></div>
       </div>
     </div>
-    <div style="font-size:0.7rem; color:#aaa; margin-top:0.5rem;">
-      ⚠️ Simulação com fins educativos. Valores reais sujeitos à análise de crédito e aprovação da Caixa Econômica Federal.
+    <div style="font-size:0.7rem; color:#888; margin-top:0.5rem;">
+      ⚠️ Simulação estimada com taxas de referência de mercado. Valores reais sujeitos à análise de crédito e aprovação do banco (seguros, taxas e TR não incluídos).
     </div>
   </div>
 
   <div class="container">
 
     <div class="page-title">
-      <h1>🏠 Calculadora de <span>Financiamento</span></h1>
-      <p>Simule pelo sistema SAC e PRICE com subsídio da Caixa Econômica Federal</p>
+      <h1>🏠 Financia <span>Fácil</span></h1>
+      <p>Informe o valor do imóvel, a entrada e a renda. O sistema escolhe as modalidades possíveis, compara os bancos e calcula SAC e PRICE — sem você precisar saber a taxa.</p>
     </div>
 
     <div class="calc-grid">
 
       <!-- FORMULÁRIO -->
       <div class="card">
-        <h2>📋 Dados do financiamento</h2>
+        <h2>📋 Dados do cliente</h2>
 
         <p class="subsecao">Imóvel e entrada</p>
 
         <div class="form-group">
-          <label>Valor do imóvel <span>(R$)</span></label>
+          <label class="t">Valor do imóvel <span>(R$)</span></label>
           <div class="input-wrap">
             <span class="prefix">R$</span>
-            <input type="text" id="valorImovel" placeholder="300.000,00" inputmode="numeric">
+            <input type="text" id="valorImovel" placeholder="350.000,00" inputmode="numeric">
           </div>
         </div>
 
         <div class="form-group">
-          <label>Entrada <span>(R$)</span></label>
+          <label class="t">Entrada <span>(R$)</span></label>
           <div class="input-wrap">
             <span class="prefix">R$</span>
-            <input type="text" id="entrada" placeholder="60.000,00" inputmode="numeric">
+            <input type="text" id="entrada" placeholder="70.000,00" inputmode="numeric">
           </div>
           <div class="range-wrap">
             <input type="range" id="entradaRange" min="0" max="90" value="20" step="5">
-            <div class="range-labels">
-              <span>0%</span>
-              <span id="entradaPct">20%</span>
-              <span>90%</span>
-            </div>
+            <div class="range-labels"><span>0%</span><span id="entradaPct">20%</span><span>90%</span></div>
           </div>
         </div>
 
         <div class="form-group">
-          <label>Prazo <span>(meses)</span></label>
+          <label class="t">Prazo <span>(meses)</span></label>
           <div class="input-wrap">
             <input type="number" id="prazo" placeholder="360" min="12" max="420" step="12" class="sem-prefix">
           </div>
           <div class="range-wrap">
             <input type="range" id="prazoRange" min="12" max="420" value="360" step="12">
-            <div class="range-labels">
-              <span>1 ano</span>
-              <span id="prazoAnos">30 anos</span>
-              <span>35 anos</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Taxa de juros <span>(% ao mês)</span></label>
-          <div class="input-wrap">
-            <span class="prefix">%</span>
-            <input type="text" id="taxa" placeholder="0,65">
+            <div class="range-labels"><span>1 ano</span><span id="prazoAnos">30 anos</span><span>35 anos</span></div>
           </div>
         </div>
 
         <hr class="separador">
-        <p class="subsecao">🏦 Subsídio Caixa (opcional)</p>
+        <p class="subsecao">👤 Perfil do cliente</p>
 
         <div class="form-group">
-          <label>Renda familiar bruta <span>(R$/mês)</span></label>
+          <label class="t">Renda familiar bruta <span>(R$/mês)</span></label>
           <div class="input-wrap">
             <span class="prefix">R$</span>
-            <input type="text" id="renda" placeholder="3.000,00" inputmode="numeric">
+            <input type="text" id="renda" placeholder="6.000,00" inputmode="numeric">
+          </div>
+          <p class="dica">É a renda que define se o cliente se encaixa no Minha Casa Minha Vida e em qual faixa.</p>
+        </div>
+
+        <div class="form-group" id="grupoSubsidio" style="display:none;">
+          <label class="t">Subsídio informado pela Caixa <span>(R$)</span></label>
+          <div class="input-wrap">
+            <span class="prefix">R$</span>
+            <input type="text" id="subsidio" placeholder="0,00" inputmode="numeric">
+          </div>
+          <p class="dica" id="dicaSubsidio"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="t">O imóvel é novo?</label>
+          <div class="radio-group">
+            <label class="radio-option" id="labelNovoSim"><input type="radio" name="novo" value="sim" onchange="selecionarRadio('novo','Sim')"> ✓ Sim</label>
+            <label class="radio-option selecionado" id="labelNovoNao"><input type="radio" name="novo" value="nao" checked onchange="selecionarRadio('novo','Nao')"> ✗ Usado</label>
           </div>
         </div>
 
         <div class="form-group">
-          <label>Possui dependentes?</label>
+          <label class="t">FGTS com +3 anos de carteira assinada?</label>
           <div class="radio-group">
-            <label class="radio-option selecionado" id="labelDepSim">
-              <input type="radio" name="dependentes" value="sim" checked onchange="selecionarRadio('dep','Sim')"> ✓ Sim
-            </label>
-            <label class="radio-option" id="labelDepNao">
-              <input type="radio" name="dependentes" value="nao" onchange="selecionarRadio('dep','Nao')"> ✗ Não
-            </label>
+            <label class="radio-option" id="labelFgtsSim"><input type="radio" name="fgts" value="sim" onchange="selecionarRadio('fgts','Sim')"> ✓ Sim</label>
+            <label class="radio-option selecionado" id="labelFgtsNao"><input type="radio" name="fgts" value="nao" checked onchange="selecionarRadio('fgts','Nao')"> ✗ Não</label>
           </div>
         </div>
 
-        <div class="form-group">
-          <label>FGTS com +3 anos de carteira assinada?</label>
-          <div class="radio-group">
-            <label class="radio-option selecionado" id="labelFgtsSim">
-              <input type="radio" name="fgts" value="sim" checked onchange="selecionarRadio('fgts','Sim')"> ✓ Sim
-            </label>
-            <label class="radio-option" id="labelFgtsNao">
-              <input type="radio" name="fgts" value="nao" onchange="selecionarRadio('fgts','Nao')"> ✗ Não
-            </label>
+        <details class="avancado">
+          <summary>⚙️ Opções avançadas</summary>
+          <div class="form-group">
+            <label class="t">Comparar com uma taxa que você já tem <span>(% ao ano)</span></label>
+            <div class="input-wrap">
+              <span class="prefix">%</span>
+              <input type="text" id="taxaPropria" placeholder="ex: 10,5" inputmode="decimal">
+            </div>
+            <p class="dica">Opcional. Aparece como mais uma opção na comparação.</p>
           </div>
-        </div>
+        </details>
 
-        <button class="btn-calcular" onclick="calcular()">Calcular SAC e PRICE</button>
+        <details class="avancado">
+          <summary>🖨️ Meus dados para o PDF</summary>
+          <div class="form-group">
+            <label class="t">Seu nome</label>
+            <div class="input-wrap"><input type="text" id="corretorNome" class="sem-prefix" placeholder="Nome do corretor"></div>
+          </div>
+          <div class="form-group">
+            <label class="t">CRECI e telefone</label>
+            <div class="input-wrap"><input type="text" id="corretorContato" class="sem-prefix" placeholder="CRECI 00.000-F · (00) 00000-0000"></div>
+            <p class="dica">Ficam salvos neste aparelho e saem no cabeçalho do PDF.</p>
+          </div>
+        </details>
+
+        <button class="btn-calcular" onclick="calcular()">Comparar bancos e calcular</button>
         <button class="btn-imprimir" id="btnImprimir" onclick="imprimir()">🖨️ Imprimir / Salvar PDF</button>
         <button class="btn-limpar" onclick="limpar()">Limpar campos</button>
       </div>
 
       <!-- RESULTADO -->
       <div class="resultado-card">
-        <h2>📊 Resultado</h2>
+        <h2>📊 Comparação de bancos e modalidades</h2>
 
         <div class="resultado-vazio" id="resultadoVazio">
           <div class="icone">🏡</div>
-          <p>Preencha os dados ao lado e clique em <strong>Calcular</strong> para ver a simulação com SAC e PRICE.</p>
+          <p>Preencha os dados ao lado e clique em <strong>Comparar bancos e calcular</strong>. O sistema mostra as opções possíveis para o perfil do cliente, da mais barata para a mais cara.</p>
         </div>
 
-        <div class="resultado-valores" id="resultadoValores">
-
-          <div class="parcelas-grid">
-            <div class="parcela-box sac">
-              <div class="sistema-nome">SAC</div>
-              <div class="label">1ª parcela</div>
-              <div class="valor" id="parcelaSac">R$ 0,00</div>
-              <div class="sub" id="subSac"></div>
-            </div>
-            <div class="parcela-box price">
-              <div class="sistema-nome">PRICE</div>
-              <div class="label">Parcela fixa</div>
-              <div class="valor" id="parcelaPrice">R$ 0,00</div>
-              <div class="sub">Fixa durante todo período</div>
-            </div>
-          </div>
-
-          <div class="subsidio-box" id="subsidioBox" style="display:none;">
-            <div class="titulo">🎉 Subsídio estimado — Minha Casa Minha Vida</div>
-            <div class="valor" id="subsidioValor">R$ 0,00</div>
-            <div class="obs" id="subsidioObs"></div>
-          </div>
-
-          <div class="resultado-linha">
-            <span class="nome">Valor do imóvel</span>
-            <span class="numero" id="resImovel">—</span>
-          </div>
-          <div class="resultado-linha">
-            <span class="nome">Entrada</span>
-            <span class="numero" id="resEntrada">—</span>
-          </div>
-          <div class="resultado-linha" id="linhaSubsidio" style="display:none;">
-            <span class="nome">Subsídio Caixa</span>
-            <span class="numero verde" id="resSubsidio">—</span>
-          </div>
-          <div class="resultado-linha">
-            <span class="nome">Valor financiado</span>
-            <span class="numero destaque" id="resFinanciado">—</span>
-          </div>
-          <div class="resultado-linha">
-            <span class="nome">Prazo</span>
-            <span class="numero" id="resPrazo">—</span>
-          </div>
-
-          <div class="comparativo">
-            <div class="titulo">📊 Comparativo SAC × PRICE</div>
-            <div class="comp-linha header">
-              <div class="item label-col"></div>
-              <div class="item">SAC</div>
-              <div class="item">PRICE</div>
-            </div>
-            <div class="comp-linha">
-              <div class="item label-col">Total juros</div>
-              <div class="item sac-col" id="compJurosSac">—</div>
-              <div class="item price-col" id="compJurosPrice">—</div>
-            </div>
-            <div class="comp-linha">
-              <div class="item label-col">Total a pagar</div>
-              <div class="item sac-col" id="compTotalSac">—</div>
-              <div class="item price-col" id="compTotalPrice">—</div>
-            </div>
-            <div class="comp-linha">
-              <div class="item label-col">Última parcela</div>
-              <div class="item sac-col" id="compUltSac">—</div>
-              <div class="item price-col" id="compUltPrice">—</div>
-            </div>
-          </div>
-
+        <div id="resultadoValores">
+          <div class="resumo-linha" id="resumoLinha"></div>
+          <div class="faixa-info" id="faixaInfo" style="display:none;"></div>
+          <div id="listaOpcoes"></div>
           <div class="aviso">
-            ⚠️ Simulação educativa. O subsídio real depende de aprovação da Caixa. Consulte seu corretor para valores exatos.
+            ⚠️ Simulação estimada com taxas de referência de mercado (juros nominais ao ano, TR, seguros e tarifas não incluídos). A taxa real depende da análise de crédito, da renda, do relacionamento com o banco e do prazo. Confirme sempre com o banco.
           </div>
-
         </div>
       </div>
 
@@ -776,53 +396,30 @@
 
     <!-- TABELAS -->
     <div class="tabelas-secao" id="tabelasSecao">
-      <p class="tabelas-titulo">📅 Tabelas de amortização — SAC e PRICE</p>
+      <p class="tabelas-titulo" id="tabelasTitulo">📅 Tabelas de amortização</p>
       <div class="tabelas-grid">
-
         <div class="tabela-wrap">
-          <div class="tabela-header sac">
-            <h3>Sistema SAC — Parcelas decrescentes</h3>
-            <span id="infoSac"></span>
-          </div>
+          <div class="tabela-header sac"><h3>Sistema SAC — Parcelas decrescentes</h3><span id="infoSac"></span></div>
           <div class="tabela-scroll">
             <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Parcela</th>
-                  <th>Juros</th>
-                  <th>Amort.</th>
-                  <th>Saldo</th>
-                </tr>
-              </thead>
+              <thead><tr><th>#</th><th>Parcela</th><th>Juros</th><th>Amort.</th><th>Saldo</th></tr></thead>
               <tbody id="tabelaSacBody"></tbody>
             </table>
           </div>
         </div>
-
         <div class="tabela-wrap">
-          <div class="tabela-header price">
-            <h3>PRICE — Parcelas fixas</h3>
-            <span id="infoPrice"></span>
-          </div>
+          <div class="tabela-header price"><h3>PRICE — Parcelas fixas</h3><span id="infoPrice"></span></div>
           <div class="tabela-scroll">
             <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Parcela</th>
-                  <th>Juros</th>
-                  <th>Amort.</th>
-                  <th>Saldo</th>
-                </tr>
-              </thead>
+              <thead><tr><th>#</th><th>Parcela</th><th>Juros</th><th>Amort.</th><th>Saldo</th></tr></thead>
               <tbody id="tabelaPriceBody"></tbody>
             </table>
           </div>
         </div>
-
       </div>
     </div>
+
+    <p class="ref-taxas" id="refTaxas"></p>
 
     <div class="rodape-calc">
       <a href="index.html">← Voltar ao site de Clodoaldo Fernandes</a>
@@ -831,7 +428,38 @@
   </div>
 
   <script>
+    /* ============================================================
+       TABELA DE TAXAS — É AQUI QUE VOCÊ ATUALIZA QUANDO MUDAR
+       taxa = juros nominais ao ano (%), sem TR
+       cotaSac / cotaPrice = % máximo do imóvel que o banco financia
+       ============================================================ */
+    const REFERENCIA = 'jun–ago/2026';
+
+    // Minha Casa Minha Vida (regras em vigor desde abril/2026)
+    // taxa = valor mais alto da faixa de juros (estimativa conservadora)
+    const MCMV = [
+      { faixa: 1, rendaMax: 3200,  tetoImovel: 275000, taxa: 5.25,  cota: 0.80, subsidio: true  },
+      { faixa: 2, rendaMax: 5000,  tetoImovel: 275000, taxa: 7.00,  cota: 0.80, subsidio: true  },
+      { faixa: 3, rendaMax: 9600,  tetoImovel: 400000, taxa: 8.16,  cota: 0.80, subsidio: false },
+      { faixa: 4, rendaMax: 13000, tetoImovel: 600000, taxa: 10.50, cota: 0.80, subsidio: false }
+    ];
+    const SUBSIDIO_MAX = 55000;
+
+    // Bancos (crédito imobiliário comum, SBPE)
+    const BANCOS = [
+      { id: 'caixa',   nome: 'Caixa — crédito imobiliário (SBPE)', taxa: 11.19, cotaSac: 0.80, cotaPrice: 0.70, teto: 2250000 },
+      { id: 'procot',  nome: 'Caixa — Pró-Cotista (FGTS, imóvel novo)', taxa: 8.66, cotaSac: 0.80, cotaPrice: 0.60, teto: 2250000, soNovo: true, exigeFgts: true },
+      { id: 'itau',    nome: 'Itaú', taxa: 11.60, cotaSac: 0.80, cotaPrice: 0.80, teto: 2250000 },
+      { id: 'bb',      nome: 'Banco do Brasil', taxa: 11.60, cotaSac: 0.80, cotaPrice: 0.80, teto: 2250000 },
+      { id: 'santander', nome: 'Santander', taxa: 11.69, cotaSac: 0.80, cotaPrice: 0.80, teto: 2250000 },
+      { id: 'bradesco', nome: 'Bradesco', taxa: 11.70, cotaSac: 0.80, cotaPrice: 0.80, teto: 2250000 }
+    ];
+
+    const COMPROMETIMENTO = 0.30; // parcela máxima = 30% da renda
+    let ULTIMO = null;            // guarda a última simulação
+
     const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const rs = v => 'R$ ' + fmt(v);
 
     function parseBR(str) {
       if (!str) return 0;
@@ -851,192 +479,294 @@
     }
 
     function selecionarRadio(grupo, valor) {
-      if (grupo === 'dep') {
-        document.getElementById('labelDepSim').classList.toggle('selecionado', valor === 'Sim');
-        document.getElementById('labelDepNao').classList.toggle('selecionado', valor === 'Nao');
-      } else {
-        document.getElementById('labelFgtsSim').classList.toggle('selecionado', valor === 'Sim');
-        document.getElementById('labelFgtsNao').classList.toggle('selecionado', valor === 'Nao');
-      }
+      const nomes = { novo: 'Novo', fgts: 'Fgts' };
+      const g = nomes[grupo];
+      document.getElementById('label' + g + 'Sim').classList.toggle('selecionado', valor === 'Sim');
+      document.getElementById('label' + g + 'Nao').classList.toggle('selecionado', valor === 'Nao');
     }
 
-    function calcularSubsidio(renda, temDependente, temFgts, valorImovel) {
-      if (!renda || renda <= 0) return { valor: 0, obs: '' };
-      let subsidio = 0;
-      let obs = '';
-
-      if (renda <= 2000) {
-        subsidio = temDependente ? 55000 : 47500;
-        obs = 'Faixa 1 — renda até R$ 2.000';
-      } else if (renda <= 2640) {
-        subsidio = temDependente ? 52000 : 44000;
-        obs = 'Faixa 1,5 — renda até R$ 2.640';
-      } else if (renda <= 4400) {
-        subsidio = temDependente ? 47500 : 37500;
-        obs = 'Faixa 2 — renda até R$ 4.400';
-      } else if (renda <= 8000) {
-        return { valor: 0, obs: 'Faixa 3 — renda acima de R$ 4.400 (sem subsídio direto)' };
-      } else {
-        return { valor: 0, obs: 'Renda acima do limite do programa.' };
-      }
-
-      if (temFgts && subsidio > 0) {
-        subsidio += subsidio * 0.08;
-        obs += ' + bônus FGTS com +3 anos (~8%)';
-      }
-
-      if (subsidio > valorImovel * 0.5) subsidio = valorImovel * 0.5;
-      return { valor: Math.round(subsidio), obs };
-    }
-
-    function gerarParcelas(financiado, taxa, prazo, sistema) {
-      let parcelas = [];
+    /* ---------- CÁLCULOS ---------- */
+    function gerarParcelas(financiado, taxaMensal, prazo, sistema) {
+      const parcelas = [];
       let totalJuros = 0;
-
       if (sistema === 'sac') {
         const amort = financiado / prazo;
         let saldo = financiado;
         for (let i = 1; i <= prazo; i++) {
-          const juros = saldo * taxa;
-          const parcela = amort + juros;
+          const juros = saldo * taxaMensal;
           totalJuros += juros;
           saldo -= amort;
-          parcelas.push({ n: i, parcela, juros, amort, saldo: Math.max(saldo, 0) });
+          parcelas.push({ n: i, parcela: amort + juros, juros, amort, saldo: Math.max(saldo, 0) });
         }
       } else {
-        const parcela = financiado * (taxa * Math.pow(1 + taxa, prazo)) / (Math.pow(1 + taxa, prazo) - 1);
+        const f = Math.pow(1 + taxaMensal, prazo);
+        const parcela = financiado * (taxaMensal * f) / (f - 1);
         let saldo = financiado;
         for (let i = 1; i <= prazo; i++) {
-          const juros = saldo * taxa;
+          const juros = saldo * taxaMensal;
           const amort = parcela - juros;
           totalJuros += juros;
           saldo -= amort;
           parcelas.push({ n: i, parcela, juros, amort, saldo: Math.max(saldo, 0) });
         }
       }
-
       return { parcelas, totalJuros };
+    }
+
+    // resumo rápido (sem gerar a tabela inteira)
+    function resumo(financiado, taxaAA, prazo) {
+      const i = taxaAA / 100 / 12;
+      const amort = financiado / prazo;
+      const sacPrimeira = amort + financiado * i;
+      const sacUltima = amort * (1 + i);
+      const sacJuros = financiado * i * (prazo + 1) / 2;
+      const f = Math.pow(1 + i, prazo);
+      const pmt = financiado * (i * f) / (f - 1);
+      return { sacPrimeira, sacUltima, sacJuros, pmt, priceJuros: pmt * prazo - financiado };
+    }
+
+    function faixaMcmv(renda) {
+      if (!renda || renda <= 0) return null;
+      return MCMV.find(f => renda <= f.rendaMax) || null;
+    }
+
+    function montarOpcoes(d) {
+      const ops = [];
+      const faixa = faixaMcmv(d.renda);
+
+      // 1) Minha Casa Minha Vida (só a faixa do cliente)
+      if (faixa) {
+        const op = {
+          id: 'mcmv' + faixa.faixa,
+          nome: 'Caixa — Minha Casa Minha Vida, Faixa ' + faixa.faixa,
+          taxa: faixa.taxa, cotaSac: faixa.cota, cotaPrice: faixa.cota,
+          subsidio: faixa.subsidio ? d.subsidio : 0, mcmv: true
+        };
+        if (d.imovel > faixa.tetoImovel) {
+          op.bloqueio = 'Imóvel acima do teto da Faixa ' + faixa.faixa + ' (' + rs(faixa.tetoImovel) + ').';
+        }
+        ops.push(op);
+      }
+
+      // 2) Bancos
+      BANCOS.forEach(b => {
+        const op = Object.assign({ subsidio: 0 }, b);
+        if (b.soNovo && !d.novo) op.bloqueio = 'Vale só para imóvel novo.';
+        else if (b.exigeFgts && !d.fgts) op.bloqueio = 'Exige FGTS com +3 anos de carteira.';
+        else if (d.imovel > b.teto) op.bloqueio = 'Imóvel acima do limite do SFH (' + rs(b.teto) + ').';
+        ops.push(op);
+      });
+
+      // 3) Taxa própria
+      if (d.taxaPropria > 0) {
+        ops.push({ id: 'propria', nome: 'Sua taxa informada', taxa: d.taxaPropria, cotaSac: 1, cotaPrice: 1, subsidio: 0 });
+      }
+
+      // cálculo de cada opção
+      ops.forEach(op => {
+        op.financiado = d.imovel - d.entrada - op.subsidio;
+        op.entradaMinSac = Math.max(0, d.imovel * (1 - op.cotaSac) - op.subsidio);
+        op.entradaMinPrice = Math.max(0, d.imovel * (1 - op.cotaPrice) - op.subsidio);
+        op.sacOk = !op.bloqueio && op.financiado <= d.imovel * op.cotaSac + 0.5;
+        op.priceOk = !op.bloqueio && op.financiado <= d.imovel * op.cotaPrice + 0.5;
+        op.disponivel = op.sacOk || op.priceOk;
+        if (op.financiado > 0) op.r = resumo(op.financiado, op.taxa, d.prazo);
+        if (op.r && d.renda > 0) {
+          op.cabeSac = op.r.sacPrimeira <= d.renda * COMPROMETIMENTO;
+          op.cabePrice = op.r.pmt <= d.renda * COMPROMETIMENTO;
+        }
+      });
+
+      ops.sort((a, b) => (b.disponivel - a.disponivel) || (a.taxa - b.taxa));
+      return ops;
+    }
+
+    /* ---------- TELA ---------- */
+    function htmlOpcao(op, idx, melhor, d) {
+      const r = op.r;
+      if (!op.disponivel) {
+        let motivo = op.bloqueio;
+        if (!motivo) {
+          const minimo = Math.min(op.entradaMinSac, op.entradaMinPrice);
+          motivo = 'Entrada insuficiente. Entrada mínima: ' + rs(minimo) + ' (' + Math.round(minimo / d.imovel * 100) + '% do imóvel).';
+        }
+        return `<div class="opcao indisp">
+          <div class="opcao-topo"><div><div class="opcao-nome">${op.nome}</div><div class="opcao-taxa">${fmt(op.taxa)}% ao ano</div></div><span class="selo no">Indisponível</span></div>
+          <div class="opcao-rodape"><span>${motivo}</span></div></div>`;
+      }
+
+      const sacBox = op.sacOk
+        ? `<div class="pbox sac"><div class="n">SAC · 1ª parcela</div><div class="v">${rs(r.sacPrimeira)}</div><div class="s">cai até ${rs(r.sacUltima)} · juros ${rs(r.sacJuros)}</div></div>`
+        : `<div class="pbox off"><div class="n">SAC</div><div class="v">—</div><div class="s">entrada mínima ${rs(op.entradaMinSac)}</div></div>`;
+      const priceBox = op.priceOk
+        ? `<div class="pbox price"><div class="n">PRICE · parcela fixa</div><div class="v">${rs(r.pmt)}</div><div class="s">juros ${rs(r.priceJuros)}</div></div>`
+        : `<div class="pbox off"><div class="n">PRICE</div><div class="v">—</div><div class="s">entrada mínima ${rs(op.entradaMinPrice)}</div></div>`;
+
+      let renda = '';
+      if (d.renda > 0) {
+        const cabe = (op.sacOk && op.cabeSac) || (op.priceOk && op.cabePrice);
+        renda = cabe ? '<span class="selo ok">Cabe na renda (30%)</span>' : '<span class="selo no">Acima de 30% da renda</span>';
+      }
+      const sub = op.subsidio > 0 ? ` · subsídio ${rs(op.subsidio)}` : '';
+      return `<div class="opcao${melhor ? ' melhor' : ''}${ULTIMO && ULTIMO.selecionada === op.id ? ' selecionada' : ''}" id="op-${op.id}">
+        <div class="opcao-topo">
+          <div><div class="opcao-nome">${op.nome}</div><div class="opcao-taxa">${fmt(op.taxa)}% ao ano · financia ${rs(op.financiado)}${sub}</div></div>
+          ${melhor ? '<span class="selo melhor">Menor taxa</span>' : ''}
+        </div>
+        <div class="parcelas-duas">${sacBox}${priceBox}</div>
+        <div class="opcao-rodape">${renda}<button class="btn-ver" onclick="verTabela('${op.id}')">Ver tabela de amortização</button></div>
+      </div>`;
+    }
+
+    function calcular() {
+      if (!verificarLimite()) return;
+
+      const d = {
+        imovel: parseBR(document.getElementById('valorImovel').value),
+        entrada: parseBR(document.getElementById('entrada').value),
+        prazo: +document.getElementById('prazo').value,
+        renda: parseBR(document.getElementById('renda').value),
+        novo: document.querySelector('input[name="novo"]:checked').value === 'sim',
+        fgts: document.querySelector('input[name="fgts"]:checked').value === 'sim',
+        subsidio: Math.min(parseBR(document.getElementById('subsidio').value), SUBSIDIO_MAX),
+        taxaPropria: parseBR(document.getElementById('taxaPropria').value)
+      };
+
+      if (!d.imovel || d.imovel <= 0) { alert('Informe o valor do imóvel.\nEx: 350.000,00'); return; }
+      if (!d.prazo || d.prazo < 12) { alert('Informe o prazo (mínimo 12 meses).'); return; }
+      if (d.entrada >= d.imovel) { alert('A entrada não pode ser maior ou igual ao valor do imóvel.'); return; }
+
+      registrarUso();
+      salvarCorretor();
+
+      const ops = montarOpcoes(d);
+      const faixa = faixaMcmv(d.renda);
+      const disponiveis = ops.filter(o => o.disponivel);
+      const melhorId = disponiveis.length ? disponiveis[0].id : null;
+      ULTIMO = { d, ops, selecionada: melhorId };
+
+      document.getElementById('resultadoVazio').style.display = 'none';
+      document.getElementById('resultadoValores').style.display = 'flex';
+
+      document.getElementById('resumoLinha').innerHTML =
+        `<span>Imóvel <b>${rs(d.imovel)}</b></span><span>Entrada <b>${rs(d.entrada)} (${Math.round(d.entrada / d.imovel * 100)}%)</b></span><span>Prazo <b>${d.prazo} meses (${Math.round(d.prazo / 12)} anos)</b></span>` +
+        (d.renda > 0 ? `<span>Renda <b>${rs(d.renda)}</b></span>` : '');
+
+      const info = document.getElementById('faixaInfo');
+      if (d.renda <= 0) {
+        info.style.display = 'block';
+        info.innerHTML = '💡 <b>Informe a renda familiar</b> para o sistema verificar o Minha Casa Minha Vida e se a parcela cabe no orçamento do cliente.';
+      } else if (!faixa) {
+        info.style.display = 'block';
+        info.innerHTML = '🏦 Renda acima de R$ ' + fmt(MCMV[MCMV.length - 1].rendaMax) + ': <b>fora do Minha Casa Minha Vida</b>. Comparando os bancos do crédito imobiliário comum.';
+      } else {
+        info.style.display = 'block';
+        let t = '🎯 Com essa renda, o cliente se encaixa na <b>Faixa ' + faixa.faixa + '</b> do Minha Casa Minha Vida (renda até ' + rs(faixa.rendaMax) + ', imóvel até ' + rs(faixa.tetoImovel) + ').';
+        if (faixa.subsidio) t += d.subsidio > 0
+          ? ' Cálculo feito com o <b>subsídio informado de ' + rs(d.subsidio) + '</b>.'
+          : ' Essa faixa pode ter <b>subsídio direto (até ' + rs(SUBSIDIO_MAX) + ')</b>, que reduz o valor financiado. O valor depende do perfil do cliente: digite o valor informado pela Caixa no campo <b>Subsídio</b> e calcule de novo.';
+        info.innerHTML = t;
+      }
+
+      document.getElementById('listaOpcoes').innerHTML =
+        ops.map((op, i) => htmlOpcao(op, i, op.id === melhorId, d)).join('<div style="height:.7rem"></div>');
+
+      document.getElementById('btnImprimir').style.display = 'block';
+      if (melhorId) verTabela(melhorId, false);
+      document.getElementById('resultadoValores').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function verTabela(id, rolar = true) {
+      if (!ULTIMO) return;
+      const op = ULTIMO.ops.find(o => o.id === id);
+      if (!op || !op.disponivel) return;
+      ULTIMO.selecionada = id;
+      document.querySelectorAll('.opcao').forEach(el => el.classList.toggle('selecionada', el.id === 'op-' + id));
+
+      const taxaM = op.taxa / 100 / 12;
+      const prazo = ULTIMO.d.prazo;
+      const sac = gerarParcelas(op.financiado, taxaM, prazo, 'sac');
+      const price = gerarParcelas(op.financiado, taxaM, prazo, 'price');
+      preencherTabela('tabelaSacBody', sac.parcelas);
+      preencherTabela('tabelaPriceBody', price.parcelas);
+      document.getElementById('tabelasTitulo').textContent = '📅 Tabelas de amortização — ' + op.nome + ' (' + fmt(op.taxa) + '% a.a.)';
+      document.getElementById('infoSac').textContent = prazo + ' parcelas';
+      document.getElementById('infoPrice').textContent = prazo + ' parcelas';
+      document.getElementById('tabelasSecao').style.display = 'block';
+      if (rolar) document.getElementById('tabelasSecao').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function preencherTabela(tbodyId, parcelas) {
       const tbody = document.getElementById(tbodyId);
-      tbody.innerHTML = '';
-      parcelas.forEach(p => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="parcela-num">${p.n}º</td>
-          <td><strong>R$ ${fmt(p.parcela)}</strong></td>
-          <td class="juros-col">R$ ${fmt(p.juros)}</td>
-          <td class="amort-col">R$ ${fmt(p.amort)}</td>
-          <td class="saldo-col">R$ ${fmt(p.saldo)}</td>
-        `;
-        tbody.appendChild(tr);
-      });
+      tbody.innerHTML = parcelas.map(p => `<tr>
+        <td class="parcela-num">${p.n}º</td>
+        <td><strong>R$ ${fmt(p.parcela)}</strong></td>
+        <td class="juros-col">R$ ${fmt(p.juros)}</td>
+        <td class="amort-col">R$ ${fmt(p.amort)}</td>
+        <td class="saldo-col">R$ ${fmt(p.saldo)}</td></tr>`).join('');
     }
 
-    document.getElementById('entradaRange').addEventListener('input', function() {
+    /* ---------- CAMPOS ---------- */
+    document.getElementById('entradaRange').addEventListener('input', function () {
       const pct = +this.value;
       document.getElementById('entradaPct').textContent = pct + '%';
       const imovel = parseBR(document.getElementById('valorImovel').value);
-      if (imovel > 0) {
-        document.getElementById('entrada').value = (imovel * pct / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
+      if (imovel > 0) document.getElementById('entrada').value = fmt(imovel * pct / 100);
     });
-
-    document.getElementById('valorImovel').addEventListener('input', function() {
+    document.getElementById('valorImovel').addEventListener('input', function () {
       mascararMoeda(this);
       const pct = +document.getElementById('entradaRange').value;
       const imovel = parseBR(this.value);
-      if (imovel > 0) {
-        document.getElementById('entrada').value = (imovel * pct / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
+      if (imovel > 0) document.getElementById('entrada').value = fmt(imovel * pct / 100);
     });
-
-    document.getElementById('entrada').addEventListener('input', function() {
-      mascararMoeda(this);
+    ['entrada', 'renda', 'subsidio'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function () { mascararMoeda(this); });
     });
+    document.getElementById('renda').addEventListener('input', atualizarCampoSubsidio);
 
-    document.getElementById('renda').addEventListener('input', function() {
-      mascararMoeda(this);
-    });
-
-    document.getElementById('prazoRange').addEventListener('input', function() {
+    function atualizarCampoSubsidio() {
+      const faixa = faixaMcmv(parseBR(document.getElementById('renda').value));
+      const grupo = document.getElementById('grupoSubsidio');
+      const mostra = !!(faixa && faixa.subsidio);
+      grupo.style.display = mostra ? 'block' : 'none';
+      if (!mostra) { document.getElementById('subsidio').value = ''; return; }
+      document.getElementById('dicaSubsidio').textContent = faixa.faixa === 1
+        ? 'Faixa 1: o subsídio pode chegar a R$ 55 mil, conforme renda, região e composição familiar. Digite o valor que a Caixa informou ao cliente.'
+        : 'Faixa 2: o subsídio diminui conforme a renda sobe e varia por região e composição familiar. Digite o valor que a Caixa informou ao cliente.';
+    }
+    document.getElementById('prazoRange').addEventListener('input', function () {
       const meses = +this.value;
       document.getElementById('prazo').value = meses;
       document.getElementById('prazoAnos').textContent = Math.round(meses / 12) + ' anos';
     });
-
-    document.getElementById('prazo').addEventListener('input', function() {
+    document.getElementById('prazo').addEventListener('input', function () {
       const meses = +this.value || 360;
       document.getElementById('prazoRange').value = meses;
       document.getElementById('prazoAnos').textContent = Math.round(meses / 12) + ' anos';
     });
 
-    function calcular() {
-      if (!verificarLimite()) return;
-    registrarUso();
-      const imovel = parseBR(document.getElementById('valorImovel').value);
-      const entrada = parseBR(document.getElementById('entrada').value);
-      const prazo = +document.getElementById('prazo').value;
-      const taxa = parseBR(document.getElementById('taxa').value) / 100;
-      const renda = parseBR(document.getElementById('renda').value);
-      const temDependente = document.querySelector('input[name="dependentes"]:checked').value === 'sim';
-      const temFgts = document.querySelector('input[name="fgts"]:checked').value === 'sim';
-
-      if (!imovel || imovel <= 0) { alert('Informe o valor do imóvel.\nEx: 300.000,00'); return; }
-      if (!prazo || prazo < 12) { alert('Informe o prazo (mínimo 12 meses).'); return; }
-      if (!taxa || taxa <= 0) { alert('Informe a taxa de juros.\nEx: 0,65'); return; }
-      if (entrada >= imovel) { alert('A entrada não pode ser maior ou igual ao valor do imóvel.'); return; }
-
-      const subsidio = calcularSubsidio(renda, temDependente, temFgts, imovel);
-      const financiado = imovel - entrada - subsidio.valor;
-
-      if (financiado <= 0) { alert('Entrada + subsídio já cobrem o valor total!'); return; }
-
-      const sac = gerarParcelas(financiado, taxa, prazo, 'sac');
-      const price = gerarParcelas(financiado, taxa, prazo, 'price');
-
-      document.getElementById('resultadoVazio').style.display = 'none';
-      document.getElementById('resultadoValores').style.display = 'flex';
-
-      document.getElementById('parcelaSac').textContent = 'R$ ' + fmt(sac.parcelas[0].parcela);
-      document.getElementById('subSac').textContent = 'Última: R$ ' + fmt(sac.parcelas[prazo - 1].parcela);
-      document.getElementById('parcelaPrice').textContent = 'R$ ' + fmt(price.parcelas[0].parcela);
-
-      if (subsidio.valor > 0) {
-        document.getElementById('subsidioBox').style.display = 'block';
-        document.getElementById('subsidioValor').textContent = 'R$ ' + fmt(subsidio.valor);
-        document.getElementById('subsidioObs').textContent = subsidio.obs;
-        document.getElementById('resSubsidio').textContent = '- R$ ' + fmt(subsidio.valor);
-        document.getElementById('linhaSubsidio').style.display = 'flex';
-      } else {
-        document.getElementById('subsidioBox').style.display = 'none';
-        document.getElementById('linhaSubsidio').style.display = renda > 0 ? 'flex' : 'none';
-        document.getElementById('resSubsidio').textContent = renda > 0 ? subsidio.obs : '—';
-      }
-
-      document.getElementById('resImovel').textContent = 'R$ ' + fmt(imovel);
-      document.getElementById('resEntrada').textContent = 'R$ ' + fmt(entrada) + ' (' + ((entrada / imovel) * 100).toFixed(0) + '%)';
-      document.getElementById('resFinanciado').textContent = 'R$ ' + fmt(financiado);
-      document.getElementById('resPrazo').textContent = prazo + ' meses (' + Math.round(prazo / 12) + ' anos)';
-
-      document.getElementById('compJurosSac').textContent = 'R$ ' + fmt(sac.totalJuros);
-      document.getElementById('compJurosPrice').textContent = 'R$ ' + fmt(price.totalJuros);
-      document.getElementById('compTotalSac').textContent = 'R$ ' + fmt(financiado + sac.totalJuros);
-      document.getElementById('compTotalPrice').textContent = 'R$ ' + fmt(financiado + price.totalJuros);
-      document.getElementById('compUltSac').textContent = 'R$ ' + fmt(sac.parcelas[prazo - 1].parcela);
-      document.getElementById('compUltPrice').textContent = 'R$ ' + fmt(price.parcelas[prazo - 1].parcela);
-
-      preencherTabela('tabelaSacBody', sac.parcelas);
-      preencherTabela('tabelaPriceBody', price.parcelas);
-      document.getElementById('infoSac').textContent = prazo + ' parcelas';
-      document.getElementById('infoPrice').textContent = prazo + ' parcelas';
-      document.getElementById('tabelasSecao').style.display = 'block';
-      document.getElementById('btnImprimir').style.display = 'block';
-      document.getElementById('tabelasSecao').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    /* ---------- CORRETOR (PDF) ---------- */
+    function salvarCorretor() {
+      try {
+        localStorage.setItem('ff_corretor', JSON.stringify({
+          nome: document.getElementById('corretorNome').value,
+          contato: document.getElementById('corretorContato').value
+        }));
+      } catch (e) {}
+    }
+    function carregarCorretor() {
+      try {
+        const c = JSON.parse(localStorage.getItem('ff_corretor') || '{}');
+        document.getElementById('corretorNome').value = c.nome || '';
+        document.getElementById('corretorContato').value = c.contato || '';
+      } catch (e) {}
     }
 
     function imprimir() {
+      salvarCorretor();
+      const nome = document.getElementById('corretorNome').value.trim();
+      document.getElementById('printNome').textContent = nome || 'Simulação de Financiamento';
+      document.getElementById('printContato').textContent = document.getElementById('corretorContato').value.trim();
       const agora = new Date();
       document.getElementById('dataImpressao').textContent =
         'Data: ' + agora.toLocaleDateString('pt-BR') + ' às ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -1044,45 +774,49 @@
     }
 
     function limpar() {
-      ['valorImovel','entrada','prazo','taxa','renda'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
+      ['valorImovel', 'entrada', 'prazo', 'renda', 'subsidio', 'taxaPropria'].forEach(id => { document.getElementById(id).value = ''; });
       document.getElementById('entradaRange').value = 20;
       document.getElementById('entradaPct').textContent = '20%';
       document.getElementById('prazoRange').value = 360;
       document.getElementById('prazoAnos').textContent = '30 anos';
-      document.querySelector('input[name="dependentes"][value="sim"]').checked = true;
-      document.querySelector('input[name="fgts"][value="sim"]').checked = true;
-      selecionarRadio('dep','Sim');
-      selecionarRadio('fgts','Sim');
+      document.querySelector('input[name="novo"][value="nao"]').checked = true;
+      document.querySelector('input[name="fgts"][value="nao"]').checked = true;
+      selecionarRadio('novo', 'Nao');
+      selecionarRadio('fgts', 'Nao');
       document.getElementById('resultadoVazio').style.display = 'flex';
       document.getElementById('resultadoValores').style.display = 'none';
-      document.getElementById('subsidioBox').style.display = 'none';
       document.getElementById('tabelasSecao').style.display = 'none';
       document.getElementById('btnImprimir').style.display = 'none';
+      document.getElementById('grupoSubsidio').style.display = 'none';
+      ULTIMO = null;
     }
 
-    // ── LIMITE DE USO GRATUITO ──
-  const CHAVE_USO_CALC = 'usosCF_calculadora';
-  const LIMITE_USO = 2;
+    /* ---------- LIMITE DE USO GRATUITO ---------- */
+    const CHAVE_USO_CALC = 'usosCF_calculadora';
+    const LIMITE_USO = 2;
 
-  function verificarLimite() {
-    const usos = Number(localStorage.getItem(CHAVE_USO_CALC) || 0);
-    if (usos >= LIMITE_USO) {
-      document.getElementById('bloqueioOverlay').style.display = 'flex';
-      return false;
+    function verificarLimite() {
+      let usos = 0;
+      try { usos = Number(localStorage.getItem(CHAVE_USO_CALC) || 0); } catch (e) {}
+      if (usos >= LIMITE_USO) {
+        document.getElementById('bloqueioOverlay').style.display = 'flex';
+        return false;
+      }
+      return true;
     }
-    return true;
-  }
+    function registrarUso() {
+      try {
+        const usos = Number(localStorage.getItem(CHAVE_USO_CALC) || 0);
+        localStorage.setItem(CHAVE_USO_CALC, usos + 1);
+      } catch (e) {}
+    }
 
-  function registrarUso() {
-    const usos = Number(localStorage.getItem(CHAVE_USO_CALC) || 0);
-    localStorage.setItem(CHAVE_USO_CALC, usos + 1);
-  }
-
-  // Verificar ao carregar
-  window.addEventListener('load', verificarLimite);
-
+    window.addEventListener('load', function () {
+      carregarCorretor();
+      document.getElementById('refTaxas').innerHTML =
+        'Taxas de referência de mercado (' + REFERENCIA + '), juros nominais ao ano, sem TR, seguros e tarifas.<br>As condições reais variam por cliente e podem mudar a qualquer momento.';
+      verificarLimite();
+    });
   </script>
 
 </body>
