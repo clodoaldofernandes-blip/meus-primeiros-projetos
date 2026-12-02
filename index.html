@@ -88,9 +88,9 @@
 
     /* HERO */
     #inicio {
-      min-height: 100vh;
+      min-height: 0;
       display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 2rem;
-      max-width: 1200px; margin: 0 auto; padding: 7rem 2rem 4rem;
+      max-width: 1200px; margin: 0 auto; padding: 6.5rem 2rem 2.5rem;
       position: relative;
     }
     #inicio::before {
@@ -128,14 +128,10 @@
     @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
     /* FAIXA */
-    .faixa { max-width: 1100px; margin: 0 auto 1rem; padding: 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-    .num { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--radius); padding: 1.2rem 1rem; text-align: center; }
-    .num b { display: block; font-size: 2rem; font-weight: 800; background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .num span { font-size: .85rem; color: var(--suave); }
 
     /* SEÇÕES */
     section { position: relative; }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 5rem 2rem; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 3.5rem 2rem; }
     .titulo { font-size: 2rem; font-weight: 800; letter-spacing: -.6px; margin-bottom: .4rem; }
     .linha { width: 56px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--azul), var(--roxo)); margin-bottom: 1rem; }
     .lead { color: var(--suave); max-width: 640px; margin-bottom: 2.4rem; }
@@ -277,7 +273,6 @@
       #inicio h1 { font-size: 2.4rem; }
       .sub { margin-left: auto; margin-right: auto; }
       .chips, .botoes { justify-content: center; }
-      .faixa { grid-template-columns: repeat(2, 1fr); }
       .tech-grid, .sobre-grid, .contato-grid { grid-template-columns: 1fr; }
       .codigo { transform: none; }
     }
@@ -345,13 +340,6 @@
       <div class="painel-grupo"><a href="#sistemas"><span>💻</span>Sistemas e softwares sob medida</a><a href="#sites"><span>🌐</span>Sites profissionais</a><a href="#sistemas"><span>📱</span>Aplicativos</a><a href="sistemas/"><span>🏠</span>Cliente Fácil</a><a href="sistemas/"><span>💅</span>Estética Fácil</a><a href="sistemas/"><span>🩺</span>Fisioterapia Fácil</a><a href="sistemas/"><span>🛍️</span>Loja Fácil</a><a href="sistemas/"><span>🧮</span>Financia Fácil</a><a href="sistemas/"><span>✨</span>ProfiPost</a><a href="cartaovirtual/"><span>📇</span>Cartão virtual</a></div>
       <div class="painel-grupo" aria-hidden="true"><a href="#sistemas" tabindex="-1"><span>💻</span>Sistemas e softwares sob medida</a><a href="#sites" tabindex="-1"><span>🌐</span>Sites profissionais</a><a href="#sistemas" tabindex="-1"><span>📱</span>Aplicativos</a><a href="sistemas/" tabindex="-1"><span>🏠</span>Cliente Fácil</a><a href="sistemas/" tabindex="-1"><span>💅</span>Estética Fácil</a><a href="sistemas/" tabindex="-1"><span>🩺</span>Fisioterapia Fácil</a><a href="sistemas/" tabindex="-1"><span>🛍️</span>Loja Fácil</a><a href="sistemas/" tabindex="-1"><span>🧮</span>Financia Fácil</a><a href="sistemas/" tabindex="-1"><span>✨</span>ProfiPost</a><a href="cartaovirtual/" tabindex="-1"><span>📇</span>Cartão virtual</a></div>
     </div>
-  </div>
-
-  <div class="faixa reveal">
-    <div class="num"><b>6</b><span>sistemas no ar</span></div>
-    <div class="num"><b>5</b><span>sites no ar</span></div>
-    <div class="num"><b>100%</b><span>código no GitHub</span></div>
-    <div class="num"><b>PB</b><span>João Pessoa</span></div>
   </div>
 
   <!-- SISTEMAS -->
