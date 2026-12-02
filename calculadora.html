@@ -100,6 +100,8 @@
     details.avancado { margin-top: 0.4rem; border: 1px dashed var(--cinza-borda); border-radius: 10px; padding: 0.7rem 0.9rem; }
     details.avancado summary { cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--cinza-texto); }
     details.avancado[open] summary { margin-bottom: 0.9rem; color: var(--azul); }
+    .cap-linha { margin-top: 0.6rem; padding: 0.55rem 0.7rem; background: #f1f5f9; border-radius: 10px; font-size: 0.76rem; color: #334155; line-height: 1.5; }
+    .cap-linha b { color: #0f172a; }
     .dica { font-size: 0.72rem; color: var(--cinza-texto); margin-top: 0.3rem; line-height: 1.4; }
 
     .btn-calcular {
@@ -318,6 +320,24 @@
           <p class="dica">É a renda que define se o cliente se encaixa no Minha Casa Minha Vida e em qual faixa.</p>
         </div>
 
+        <div class="form-group">
+          <label class="t">Tipo de renda</label>
+          <div class="radio-group">
+            <label class="radio-option selecionado" id="labelRendaFormal"><input type="radio" name="rendaTipo" value="formal" checked onchange="selTipoRenda()"> Formal</label>
+            <label class="radio-option" id="labelRendaInf1"><input type="radio" name="rendaTipo" value="inf1" onchange="selTipoRenda()"> Informal</label>
+            <label class="radio-option" id="labelRendaInf2"><input type="radio" name="rendaTipo" value="inf2" onchange="selTipoRenda()"> Informal (casal)</label>
+          </div>
+          <p class="dica">Na Caixa, a renda informal conta até R$ 2.550 por CPF (casal: até R$ 5.100). A renda formal conta inteira.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="t">Idade do comprador mais velho <span>(anos)</span></label>
+          <div class="input-wrap">
+            <input type="number" id="idade" placeholder="35" min="18" max="80" class="sem-prefix">
+          </div>
+          <p class="dica">Define o prazo máximo e o seguro. Em branco: usamos 35 anos.</p>
+        </div>
+
         <div id="grupoSubsidio" style="display:none;">
           <div class="form-group">
             <label class="t">O cliente tem dependente?</label>
@@ -397,7 +417,7 @@
           <div class="faixa-info" id="faixaInfo" style="display:none;"></div>
           <div id="listaOpcoes"></div>
           <div class="aviso">
-            ⚠️ Simulação estimada com taxas de referência de mercado (juros nominais ao ano, TR, seguros e tarifas não incluídos). A taxa real depende da análise de crédito, da renda, do relacionamento com o banco e do prazo. Confirme sempre com o banco.
+            ⚠️ Simulação estimada. Taxas e subsídio do Minha Casa Minha Vida calibrados com simulações reais da Caixa (João Pessoa); seguros e tarifas estimados pela idade; demais bancos com taxas de referência. A condição oficial depende da análise de crédito e só o banco confirma.
           </div>
         </div>
       </div>
@@ -446,32 +466,62 @@
     const REFERENCIA = 'jun–ago/2026';
 
     // Minha Casa Minha Vida (regras em vigor desde abril/2026)
-    // taxa = valor mais alto da faixa de juros (estimativa conservadora)
+    // Faixa 1 e 2: taxa estimada pela renda (ponto real da Caixa: renda R$ 2.500 = 4,75% a.a.; com FGTS +3 anos, -0,5 ponto).
+    // Faixa 3: 8,16% (simulações reais da Caixa, rendas R$ 3.000 e R$ 5.000 com imóvel de R$ 300 mil, sem subsídio).
     const MCMV = [
       { faixa: 1, rendaMax: 3200,  tetoImovel: 275000, taxa: 4.75,  cota: 0.80, subsidio: true  },
       { faixa: 2, rendaMax: 5000,  tetoImovel: 275000, taxa: 7.00,  cota: 0.80, subsidio: true  },
       { faixa: 3, rendaMax: 9600,  tetoImovel: 400000, taxa: 8.16,  cota: 0.80, subsidio: false },
-      { faixa: 4, rendaMax: 13000, tetoImovel: 600000, taxa: 10.50, cota: 0.80, subsidio: false }
+      { faixa: 4, rendaMax: 13000, tetoImovel: 600000, taxa: 10.00, cota: 0.80, subsidio: false }
     ];
     const SUBSIDIO_MAX = 55000;
-    // Calibrado com simulações reais da Caixa (João Pessoa, FGTS, com dependente): renda R$ 2.500 → subsídio R$ 20.817 (imóvel novo/planta).
-    // Imóvel usado: cerca de 50% do valor do novo. Acima dessa renda o valor cai até zero no teto da Faixa 2. Sempre ESTIMATIVA.
-    const SUBSIDIO_CALIB = { renda: 2500, valorNovo: 20817, fatorUsado: 0.5, rendaZero: 5000 };
+    // Calibrado com simulações reais da Caixa (João Pessoa, FGTS): renda R$ 2.500, imóvel novo, com dependente = R$ 20.817.
+    // Usado = 50% do novo. Sem dependente = 30% do valor com dependente. Acima de R$ 2.500 cai até zero no teto da Faixa 2. Sempre ESTIMATIVA.
+    const SUBSIDIO_CALIB = { renda: 2500, valorNovo: 20817, fatorUsado: 0.5, fatorSemDep: 0.3, rendaZero: 5000 };
 
-    function estimarSubsidio(d, faixa) {
-      if (!faixa || !faixa.subsidio || !d.dependente) return 0;
-      if (d.imovel > faixa.tetoImovel) return 0;
+    // Renda informal na Caixa: limite por CPF
+    const RENDA_INFORMAL_CPF = 2550;
+    // Prazo máximo: idade + prazo <= 80 anos e 6 meses (966 meses), limite de 420 meses
+    const PRAZO_MAX = 420, IDADE_PRAZO_MESES = 966;
+    // Seguro e tarifa estimados (calibrados com simulações reais da Caixa)
+    const ENC = { b: 0.00007, cBase: 0.0001075, cIdade: 0.0000166, cMin: 0.0001, idadeBase: 35, tarifa: 25 };
+
+    function seguroPct(idade) { return Math.max(ENC.cMin, ENC.cBase + ENC.cIdade * (idade - ENC.idadeBase)); }
+    function pmtUnit(taxaAA, n) { const i = taxaAA / 100 / 12; const f = Math.pow(1 + i, n); return i * f / (f - 1); }
+    function encargos(op, fin, d) { return (op.semTarifa ? 0 : ENC.tarifa) + seguroPct(d.idade) * fin + ENC.b * d.imovel; }
+    function capacidadePorRenda(op, d) {
+      const renda = op.caixa ? d.rendaCaixa : d.renda;
+      if (!renda || renda <= 0) return null;
+      const folga = renda * COMPROMETIMENTO - (op.semTarifa ? 0 : ENC.tarifa) - ENC.b * d.imovel;
+      const cap = folga / (pmtUnit(op.taxa, d.prazo) + seguroPct(d.idade));
+      return Math.max(0, cap);
+    }
+
+    function taxaMcmv(f, renda, fgts) {
+      let t;
+      if (f.faixa === 1) t = renda <= 2500 ? 4.75 : 4.75 + (Math.min(renda, 3200) - 2500) * (5.25 - 4.75) / 700;
+      else if (f.faixa === 2) t = 5.25 + (Math.min(Math.max(renda, 3200), 5000) - 3200) * (7.00 - 5.25) / 1800;
+      else t = f.taxa;
+      if (fgts && f.faixa <= 2) t -= 0.5;
+      return Math.round(t * 100) / 100;
+    }
+
+    function estimarSubsidio(d, f) {
+      if (!f || !f.subsidio) return 0;
+      if (d.imovel > f.tetoImovel) return 0;
       const c = SUBSIDIO_CALIB;
-      let v = d.renda <= c.renda ? c.valorNovo : c.valorNovo * Math.max(0, (c.rendaZero - d.renda) / (c.rendaZero - c.renda));
+      const renda = d.rendaCaixa;
+      let v = renda <= c.renda ? c.valorNovo : c.valorNovo * Math.max(0, (c.rendaZero - renda) / (c.rendaZero - c.renda));
       if (!d.novo) v *= c.fatorUsado;
+      if (!d.dependente) v *= c.fatorSemDep;
       v = Math.min(v, SUBSIDIO_MAX, Math.max(0, d.imovel - d.entrada));
       return Math.round(v);
     }
 
     // Bancos (crédito imobiliário comum, SBPE)
     const BANCOS = [
-      { id: 'caixa',   nome: 'Caixa — crédito imobiliário (SBPE)', taxa: 11.19, cotaSac: 0.80, cotaPrice: 0.70, teto: 2250000 },
-      { id: 'procot',  nome: 'Caixa — Pró-Cotista (FGTS, imóvel novo)', taxa: 8.66, cotaSac: 0.80, cotaPrice: 0.60, teto: 2250000, soNovo: true, exigeFgts: true },
+      { id: 'caixa',   caixa: true, nome: 'Caixa — crédito imobiliário (SBPE)', taxa: 11.19, cotaSac: 0.80, cotaPrice: 0.70, teto: 2250000 },
+      { id: 'procot',  caixa: true, nome: 'Caixa — Pró-Cotista (FGTS, imóvel novo)', taxa: 8.66, cotaSac: 0.80, cotaPrice: 0.60, teto: 2250000, soNovo: true, exigeFgts: true },
       { id: 'itau',    nome: 'Itaú', taxa: 11.60, cotaSac: 0.80, cotaPrice: 0.80, teto: 2250000 },
       { id: 'bb',      nome: 'Banco do Brasil', taxa: 11.60, cotaSac: 0.80, cotaPrice: 0.80, teto: 2250000 },
       { id: 'santander', nome: 'Santander', taxa: 11.69, cotaSac: 0.80, cotaPrice: 0.80, teto: 2250000 },
@@ -553,22 +603,34 @@
       return MCMV.find(f => renda <= f.rendaMax) || null;
     }
 
-    function montarOpcoes(d) {
-      const ops = [];
-      const faixa = faixaMcmv(d.renda);
+    // Faixa pela renda; faixa aplicada pelo valor do imóvel (acima do teto, a Caixa aplica as condições da faixa seguinte)
+    function enquadrar(renda, imovel) {
+      const fr = faixaMcmv(renda);
+      if (!fr) return null;
+      const f = MCMV.find(x => x.faixa >= fr.faixa && imovel <= x.tetoImovel) || null;
+      return { faixaRenda: fr, faixa: f };
+    }
 
-      // 1) Minha Casa Minha Vida (só a faixa do cliente)
-      if (faixa) {
-        const op = {
-          id: 'mcmv' + faixa.faixa,
-          nome: 'Caixa — Minha Casa Minha Vida, Faixa ' + faixa.faixa,
-          taxa: faixa.taxa - ((d.fgts && faixa.subsidio) ? 0.5 : 0), cotaSac: faixa.cota, cotaPrice: faixa.cota,
-          subsidio: faixa.subsidio ? d.subsidio : 0, mcmv: true
-        };
-        if (d.imovel > faixa.tetoImovel) {
-          op.bloqueio = 'Imóvel acima do teto da Faixa ' + faixa.faixa + ' (' + rs(faixa.tetoImovel) + ').';
+    function montarOpcoes(d, enq) {
+      const ops = [];
+
+      // 1) Minha Casa Minha Vida
+      if (enq) {
+        const f = enq.faixa;
+        if (f) {
+          const op = {
+            id: 'mcmv' + f.faixa,
+            nome: 'Caixa — Minha Casa Minha Vida, Faixa ' + f.faixa,
+            taxa: taxaMcmv(f, d.rendaCaixa, d.fgts), cotaSac: f.cota, cotaPrice: f.cota,
+            subsidio: f.subsidio ? d.subsidio : 0, mcmv: true, caixa: true, semTarifa: f.subsidio
+          };
+          ops.push(op);
+        } else {
+          ops.push({
+            id: 'mcmv4', nome: 'Caixa — Minha Casa Minha Vida', taxa: MCMV[MCMV.length - 1].taxa, cotaSac: 0.8, cotaPrice: 0.8,
+            subsidio: 0, mcmv: true, caixa: true, bloqueio: 'Imóvel acima do teto do programa (' + rs(MCMV[MCMV.length - 1].tetoImovel) + ').'
+          });
         }
-        ops.push(op);
       }
 
       // 2) Bancos
@@ -594,13 +656,27 @@
         op.priceOk = !op.bloqueio && op.financiado <= d.imovel * op.cotaPrice + 0.5;
         op.disponivel = op.sacOk || op.priceOk;
         if (op.financiado > 0) op.r = resumo(op.financiado, op.taxa, d.prazo);
-        if (op.r && d.renda > 0) {
+
+        if (op.caixa) {
+          // quanto a renda libera (parcela de 30% da renda, com seguro e tarifa estimados)
+          const cap = capacidadePorRenda(op, d);
+          if (cap !== null) {
+            op.capacidade = Math.min(cap, d.imovel * op.cotaPrice);
+            op.entradaNecessaria = Math.max(0, d.imovel - op.subsidio - op.capacidade);
+          }
+          if (op.r && op.capacidade !== undefined) {
+            op.enc = encargos(op, op.financiado, d);
+            op.cabePrice = op.financiado <= op.capacidade + 1;
+            op.cabeSac = op.r.sacPrimeira + op.enc <= d.rendaCaixa * COMPROMETIMENTO;
+          }
+        } else if (op.r && d.renda > 0) {
           op.cabeSac = op.r.sacPrimeira <= d.renda * COMPROMETIMENTO;
           op.cabePrice = op.r.pmt <= d.renda * COMPROMETIMENTO;
         }
+        op.cabe = !!((op.sacOk && op.cabeSac) || (op.priceOk && op.cabePrice));
       });
 
-      ops.sort((a, b) => (b.disponivel - a.disponivel) || (a.taxa - b.taxa));
+      ops.sort((a, b) => (b.disponivel - a.disponivel) || ((b.cabe ? 1 : 0) - (a.cabe ? 1 : 0)) || (a.taxa - b.taxa));
       return ops;
     }
 
@@ -615,7 +691,7 @@
         }
         return `<div class="opcao indisp">
           <div class="opcao-topo"><div><div class="opcao-nome">${op.nome}</div><div class="opcao-taxa">${fmt(op.taxa)}% ao ano</div></div><span class="selo no">Indisponível</span></div>
-          <div class="opcao-rodape"><span>${motivo}</span></div></div>`;
+          <div class="opcao-rodape"><span>${motivo}</span></div>${(op.caixa && op.capacidade !== undefined && !op.bloqueio) ? `<div class="cap-linha">🎯 Pela renda, a Caixa libera até <b>${rs(op.capacidade)}</b> · entrada necessária <b>${rs(op.entradaNecessaria)}</b> <span style="opacity:.7">(estimado)</span></div>` : ''}</div>`;
       }
 
       const sacBox = op.sacOk
@@ -627,8 +703,12 @@
 
       let renda = '';
       if (d.renda > 0) {
-        const cabe = (op.sacOk && op.cabeSac) || (op.priceOk && op.cabePrice);
-        renda = cabe ? '<span class="selo ok">Cabe na renda (30%)</span>' : '<span class="selo no">Acima de 30% da renda</span>';
+        renda = op.cabe ? '<span class="selo ok">Cabe na renda (30%)</span>' : '<span class="selo no">Acima de 30% da renda</span>';
+      }
+      let cap = '';
+      if (op.caixa && op.capacidade !== undefined) {
+        const comSeguro = op.priceOk && op.enc !== undefined ? ' · PRICE com seguros ≈ <b>' + rs(r.pmt + op.enc) + '</b>' : '';
+        cap = `<div class="cap-linha">🎯 Pela renda, a Caixa libera até <b>${rs(op.capacidade)}</b> · entrada necessária <b>${rs(op.entradaNecessaria)}</b>${comSeguro} <span style="opacity:.7">(estimado)</span></div>`;
       }
       const sub = op.subsidio > 0 ? ` · subsídio ${rs(op.subsidio)}${d.subsidioEstimado ? ' (estimado)' : ''}` : '';
       return `<div class="opcao${melhor ? ' melhor' : ''}${ULTIMO && ULTIMO.selecionada === op.id ? ' selecionada' : ''}" id="op-${op.id}">
@@ -637,6 +717,7 @@
           ${melhor ? '<span class="selo melhor">Menor taxa</span>' : ''}
         </div>
         <div class="parcelas-duas">${sacBox}${priceBox}</div>
+        ${cap}
         <div class="opcao-rodape">${renda}<button class="btn-ver" onclick="verTabela('${op.id}')">Ver tabela de amortização</button></div>
       </div>`;
     }
@@ -653,8 +734,15 @@
         fgts: document.querySelector('input[name="fgts"]:checked').value === 'sim',
         dependente: document.querySelector('input[name="dep"]:checked').value === 'sim',
         subsidioManual: Math.min(parseBR(document.getElementById('subsidio').value), SUBSIDIO_MAX),
-        taxaPropria: parseBR(document.getElementById('taxaPropria').value)
+        taxaPropria: parseBR(document.getElementById('taxaPropria').value),
+        rendaTipo: document.querySelector('input[name="rendaTipo"]:checked').value,
+        idade: parseInt(document.getElementById('idade').value, 10) || 0
       };
+      d.idadeInformada = d.idade >= 18 && d.idade <= 80;
+      if (!d.idadeInformada) d.idade = 35;
+      d.rendaCaixa = d.rendaTipo === 'inf1' ? Math.min(d.renda, RENDA_INFORMAL_CPF)
+                   : d.rendaTipo === 'inf2' ? Math.min(d.renda, RENDA_INFORMAL_CPF * 2) : d.renda;
+      d.prazoMax = Math.min(PRAZO_MAX, IDADE_PRAZO_MESES - d.idade * 12);
 
       if (!d.imovel || d.imovel <= 0) { alert('Informe o valor do imóvel.\nEx: 350.000,00'); return; }
       if (!d.prazo || d.prazo < 12) { alert('Informe o prazo (mínimo 12 meses).'); return; }
@@ -663,10 +751,14 @@
       registrarUso();
       salvarCorretor();
 
-      const faixa = faixaMcmv(d.renda);
+      d.prazoAjustado = false;
+      if (d.prazo > d.prazoMax) { d.prazoOriginal = d.prazo; d.prazo = d.prazoMax; d.prazoAjustado = true; }
+
+      const enq = enquadrar(d.rendaCaixa, d.imovel);
+      const faixa = enq ? enq.faixa : null;
       d.subsidioEstimado = !(d.subsidioManual > 0);
       d.subsidio = d.subsidioEstimado ? estimarSubsidio(d, faixa) : d.subsidioManual;
-      const ops = montarOpcoes(d);
+      const ops = montarOpcoes(d, enq);
       const disponiveis = ops.filter(o => o.disponivel);
       const melhorId = disponiveis.length ? disponiveis[0].id : null;
       ULTIMO = { d, ops, selecionada: melhorId };
@@ -676,30 +768,40 @@
 
       document.getElementById('resumoLinha').innerHTML =
         `<span>Imóvel <b>${rs(d.imovel)}</b></span><span>Entrada <b>${rs(d.entrada)} (${Math.round(d.entrada / d.imovel * 100)}%)</b></span><span>Prazo <b>${d.prazo} meses (${Math.round(d.prazo / 12)} anos)</b></span>` +
-        (d.renda > 0 ? `<span>Renda <b>${rs(d.renda)}</b></span>` : '');
+        (d.renda > 0 ? `<span>Renda <b>${rs(d.renda)}</b></span>` : '') + `<span>Idade <b>${d.idade} anos${d.idadeInformada ? '' : ' (padrão)'}</b></span>`;
 
       const info = document.getElementById('faixaInfo');
+      let notas = '';
+      if (d.rendaTipo !== 'formal' && d.renda > d.rendaCaixa) {
+        notas += ' ⚠️ <b>Renda informal:</b> a Caixa considera até ' + rs(d.rendaCaixa) + ' (limite de R$ 2.550 por CPF). O cálculo da Caixa usa esse valor.';
+      }
+      if (d.prazoAjustado) {
+        notas += ' ⏳ <b>Prazo ajustado para ' + d.prazo + ' meses</b>, o máximo pela idade de ' + d.idade + ' anos (idade + prazo até 80 anos e 6 meses).';
+      }
       if (d.renda <= 0) {
         info.style.display = 'block';
-        info.innerHTML = '💡 <b>Informe a renda familiar</b> para o sistema verificar o Minha Casa Minha Vida e se a parcela cabe no orçamento do cliente.';
-      } else if (!faixa) {
+        info.innerHTML = '💡 <b>Informe a renda familiar</b> para o sistema verificar o Minha Casa Minha Vida e quanto a renda libera de financiamento.' + notas;
+      } else if (!enq) {
         info.style.display = 'block';
-        info.innerHTML = '🏦 Renda acima de R$ ' + fmt(MCMV[MCMV.length - 1].rendaMax) + ': <b>fora do Minha Casa Minha Vida</b>. Comparando os bancos do crédito imobiliário comum.';
+        info.innerHTML = '🏦 Renda acima de R$ ' + fmt(MCMV[MCMV.length - 1].rendaMax) + ': <b>fora do Minha Casa Minha Vida</b>. Comparando os bancos do crédito imobiliário comum.' + notas;
       } else {
         info.style.display = 'block';
-        let t = '🎯 Com essa renda, o cliente se encaixa na <b>Faixa ' + faixa.faixa + '</b> do Minha Casa Minha Vida (renda até ' + rs(faixa.rendaMax) + ', imóvel até ' + rs(faixa.tetoImovel) + ').';
-        if (faixa.subsidio) {
+        const fr = enq.faixaRenda;
+        let t = '🎯 Pela renda, o cliente está na <b>Faixa ' + fr.faixa + '</b> do Minha Casa Minha Vida.';
+        if (!faixa) {
+          t += ' O imóvel passa do teto de todas as faixas (' + rs(MCMV[MCMV.length - 1].tetoImovel) + '): <b>fora do programa</b>.';
+        } else if (faixa.faixa !== fr.faixa) {
+          t += ' Como o imóvel passa do teto da Faixa ' + fr.faixa + ' (' + rs(fr.tetoImovel) + '), a Caixa aplica as condições da <b>Faixa ' + faixa.faixa + '</b> (taxa de ' + fmt(faixa.taxa) + '% ao ano, <b>sem subsídio</b>). Isso confere com simulações reais da Caixa.';
+        } else if (faixa.subsidio) {
           if (!d.subsidioEstimado) {
             t += ' Cálculo feito com o <b>subsídio informado de ' + rs(d.subsidio) + '</b>.';
           } else if (d.subsidio > 0) {
-            t += ' <b>Subsídio estimado: ' + rs(d.subsidio) + '</b> (' + (d.novo ? 'imóvel novo' : 'imóvel usado') + ', com dependente). É uma <b>estimativa</b> baseada em simulações reais da Caixa: o valor oficial só a Caixa confirma.';
-          } else if (!d.dependente) {
-            t += ' Essa faixa pode ter <b>subsídio direto (até ' + rs(SUBSIDIO_MAX) + ')</b>. Sem dependente, o valor precisa ser <b>confirmado na Caixa</b>: o cálculo abaixo está <b>sem subsídio</b>.';
-          } else if (d.imovel > faixa.tetoImovel) {
-            t += ' Imóvel acima do teto da faixa: sem subsídio.';
+            t += ' <b>Subsídio estimado: ' + rs(d.subsidio) + '</b> (' + (d.novo ? 'imóvel novo' : 'imóvel usado') + ', ' + (d.dependente ? 'com' : 'sem') + ' dependente). É uma <b>estimativa</b> baseada em simulações reais da Caixa: o valor oficial só a Caixa confirma.';
           }
+        } else {
+          t += ' Imóvel dentro do teto da faixa (' + rs(faixa.tetoImovel) + '), sem subsídio direto.';
         }
-        info.innerHTML = t;
+        info.innerHTML = t + notas;
       }
 
       document.getElementById('listaOpcoes').innerHTML =
@@ -758,13 +860,26 @@
     });
     document.getElementById('renda').addEventListener('input', atualizarCampoSubsidio);
 
+    function rendaCaixaAtual() {
+      const r = parseBR(document.getElementById('renda').value);
+      const t = document.querySelector('input[name="rendaTipo"]:checked').value;
+      return t === 'inf1' ? Math.min(r, RENDA_INFORMAL_CPF) : t === 'inf2' ? Math.min(r, RENDA_INFORMAL_CPF * 2) : r;
+    }
     function atualizarCampoSubsidio() {
-      const faixa = faixaMcmv(parseBR(document.getElementById('renda').value));
+      const enq = enquadrar(rendaCaixaAtual(), parseBR(document.getElementById('valorImovel').value) || 1);
       const grupo = document.getElementById('grupoSubsidio');
-      const mostra = !!(faixa && faixa.subsidio);
+      const mostra = !!(enq && enq.faixaRenda.subsidio);
       grupo.style.display = mostra ? 'block' : 'none';
       if (!mostra) document.getElementById('subsidio').value = '';
     }
+    function selTipoRenda() {
+      const v = document.querySelector('input[name="rendaTipo"]:checked').value;
+      document.getElementById('labelRendaFormal').classList.toggle('selecionado', v === 'formal');
+      document.getElementById('labelRendaInf1').classList.toggle('selecionado', v === 'inf1');
+      document.getElementById('labelRendaInf2').classList.toggle('selecionado', v === 'inf2');
+      atualizarCampoSubsidio();
+    }
+    document.getElementById('valorImovel').addEventListener('input', atualizarCampoSubsidio);
     document.getElementById('prazoRange').addEventListener('input', function () {
       const meses = +this.value;
       document.getElementById('prazo').value = meses;
@@ -812,6 +927,9 @@
       document.getElementById('prazoAnos').textContent = '30 anos';
       document.querySelector('input[name="novo"][value="nao"]').checked = true;
       document.querySelector('input[name="fgts"][value="nao"]').checked = true;
+      document.getElementById('idade').value = '';
+      document.querySelector('input[name="rendaTipo"][value="formal"]').checked = true;
+      selTipoRenda();
       document.querySelector('input[name="dep"][value="nao"]').checked = true;
       selecionarRadio('novo', 'Nao');
       selecionarRadio('fgts', 'Nao');
