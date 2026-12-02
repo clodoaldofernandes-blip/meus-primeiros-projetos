@@ -102,6 +102,8 @@
     details.avancado[open] summary { margin-bottom: 0.9rem; color: var(--azul); }
     .cap-linha { margin-top: 0.6rem; padding: 0.55rem 0.7rem; background: #f1f5f9; border-radius: 10px; font-size: 0.76rem; color: #334155; line-height: 1.5; }
     .cap-linha b { color: #0f172a; }
+    .cap-aviso { margin-top: 0.6rem; padding: 0.6rem 0.75rem; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 10px; font-size: 0.78rem; color: #78350f; line-height: 1.5; }
+    .cap-aviso button { margin-top: 0.5rem; display: block; }
     .dica { font-size: 0.72rem; color: var(--cinza-texto); margin-top: 0.3rem; line-height: 1.4; }
 
     .btn-calcular {
@@ -718,6 +720,11 @@
       if (d.renda > 0) {
         renda = op.cabe ? '<span class="selo ok">Cabe na renda (30%)</span>' : '<span class="selo no">Acima de 30% da renda</span>';
       }
+      let aviso = '';
+      if (op.caixa && op.capacidade !== undefined && op.financiado > op.capacidade + 1) {
+        const pctNec = Math.round(op.entradaNecessaria / d.imovel * 100);
+        aviso = `<div class="cap-aviso">⚠️ Com essa entrada, a renda não comporta o financiamento e a Caixa não aprovaria. A entrada mínima é de <b>${rs(op.entradaNecessaria)}</b> (${pctNec}% do imóvel).<button class="btn-ver" onclick="usarEntradaMinima(${Math.ceil(op.entradaNecessaria)})">Simular com a entrada mínima</button></div>`;
+      }
       let cap = '';
       if (op.caixa && op.capacidade !== undefined) {
         const comSeguro = op.priceOk && op.enc !== undefined ? ' · PRICE com seguros ≈ <b>' + rs(r.pmt + op.enc) + '</b>' : '';
@@ -730,13 +737,13 @@
           ${melhor ? '<span class="selo melhor">Menor taxa</span>' : ''}
         </div>
         <div class="parcelas-duas">${sacBox}${priceBox}</div>
-        ${cap}
+        ${cap}${aviso}
         <div class="opcao-rodape">${renda}<button class="btn-ver" onclick="verTabela('${op.id}')">Ver tabela de amortização</button></div>
       </div>`;
     }
 
-    function calcular() {
-      if (!verificarLimite()) return;
+    function calcular(reajuste) {
+      if (reajuste !== true && !verificarLimite()) return;
 
       const d = {
         imovel: parseBR(document.getElementById('valorImovel').value),
@@ -761,7 +768,7 @@
       if (!d.prazo || d.prazo < 12) { alert('Informe o prazo (mínimo 12 meses).'); return; }
       if (d.entrada >= d.imovel) { alert('A entrada não pode ser maior ou igual ao valor do imóvel.'); return; }
 
-      registrarUso();
+      if (reajuste !== true) registrarUso();
       salvarCorretor();
 
       d.prazoAjustado = false;
@@ -823,6 +830,17 @@
       document.getElementById('btnImprimir').style.display = 'block';
       if (melhorId) verTabela(melhorId, false);
       document.getElementById('resultadoValores').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function usarEntradaMinima(valor) {
+      document.getElementById('entrada').value = fmt(valor);
+      const im = parseBR(document.getElementById('valorImovel').value);
+      if (im > 0) {
+        const pct = Math.min(90, Math.max(0, Math.round(valor / im * 100 / 5) * 5));
+        document.getElementById('entradaRange').value = pct;
+        document.getElementById('entradaPct').textContent = pct + '%';
+      }
+      calcular(true);
     }
 
     function verTabela(id, rolar = true) {
