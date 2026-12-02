@@ -16,6 +16,7 @@ const PRODUTOS = {
   cliente: { campo: 'proClienteFacil', nome: 'Cliente Fácil' },
   fisio: { campo: 'proFisioterapia', nome: 'Fisioterapia Fácil' },
   loja: { campo: 'proLojaFacil', nome: 'Loja Fácil' },
+  financia: { campo: 'proFinanciaFacil', nome: 'Financia Fácil' },
 };
 
 module.exports = async (req, res) => {

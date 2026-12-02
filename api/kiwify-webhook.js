@@ -16,6 +16,7 @@ const PRODUTOS = {
   cliente: { campo: 'proClienteFacil', nome: 'Cliente Fácil' },
   fisio: { campo: 'proFisioterapia', nome: 'Fisioterapia Fácil' },
   loja: { campo: 'proLojaFacil', nome: 'Loja Fácil' },
+  financia: { campo: 'proFinanciaFacil', nome: 'Financia Fácil' },
 };
 
 // Deixa o texto sem acentos e em minúsculas, para comparar nomes com segurança
@@ -41,6 +42,7 @@ function descobrirProduto(req, payload) {
     payload?.product_name
   );
 
+  if (nome.includes('financia')) return { chave: 'financia', origem: 'nome do produto' };
   if (nome.includes('fisio')) return { chave: 'fisio', origem: 'nome do produto' };
   if (nome.includes('estetica')) return { chave: 'estetica', origem: 'nome do produto' };
   if (nome.includes('loja')) return { chave: 'loja', origem: 'nome do produto' };
