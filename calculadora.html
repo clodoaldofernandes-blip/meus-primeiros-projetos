@@ -477,14 +477,16 @@
     const SUBSIDIO_MAX = 55000;
     // Calibrado com simulações reais da Caixa (João Pessoa, FGTS): renda R$ 2.500, imóvel novo, com dependente = R$ 20.817.
     // Usado = 50% do novo. Sem dependente = 30% do valor com dependente. Acima de R$ 2.500 cai até zero no teto da Faixa 2. Sempre ESTIMATIVA.
-    const SUBSIDIO_CALIB = { renda: 2500, valorNovo: 20817, fatorUsado: 0.5, fatorSemDep: 0.3, rendaZero: 5000 };
+    const SUBSIDIO_CALIB = { fatorUsado: 0.5, fatorSemDep: 0.3,
+      // imóvel novo, com dependente: [renda, subsídio]. Pontos reais da Caixa em R$ 2.500 (20.817) e R$ 3.000 (7.758); daí até o teto da Faixa 2 é estimativa.
+      pontos: [[2500, 20817], [3000, 7758], [5000, 0]] };
 
     // Renda informal na Caixa: limite por CPF
     const RENDA_INFORMAL_CPF = 2550;
     // Prazo máximo: idade + prazo <= 80 anos e 6 meses (966 meses), limite de 420 meses
     const PRAZO_MAX = 420, IDADE_PRAZO_MESES = 966;
     // Seguro e tarifa estimados (calibrados com simulações reais da Caixa)
-    const ENC = { b: 0.00007, cBase: 0.0001075, cIdade: 0.0000166, cMin: 0.0001, idadeBase: 35, tarifa: 25 };
+    const ENC = { b: 0.00007, cBase: 0.0001075, cIdade: 0.0000166, cMin: 0.0001, idadeBase: 35, tarifa: 25, rendaIsencaoTarifa: 2640 };
 
     function seguroPct(idade) { return Math.max(ENC.cMin, ENC.cBase + ENC.cIdade * (idade - ENC.idadeBase)); }
     function pmtUnit(taxaAA, n) { const i = taxaAA / 100 / 12; const f = Math.pow(1 + i, n); return i * f / (f - 1); }
@@ -497,21 +499,32 @@
       return Math.max(0, cap);
     }
 
+    // Taxas reais da Caixa: Faixa 1 = 4,75% (renda R$ 2.500) e 5,00% (renda R$ 3.000); Faixa 3 = 8,16%.
+    // Com FGTS de +3 anos: desconto de 0,5 ponto (confirmado nas Faixas 1 e 3).
     function taxaMcmv(f, renda, fgts) {
       let t;
-      if (f.faixa === 1) t = renda <= 2500 ? 4.75 : 4.75 + (Math.min(renda, 3200) - 2500) * (5.25 - 4.75) / 700;
-      else if (f.faixa === 2) t = 5.25 + (Math.min(Math.max(renda, 3200), 5000) - 3200) * (7.00 - 5.25) / 1800;
+      if (f.faixa === 1) t = Math.min(5.25, 4.75 + 0.0005 * (Math.max(renda, 2500) - 2500));
+      else if (f.faixa === 2) t = 5.10 + (Math.min(Math.max(renda, 3200), 5000) - 3200) * (7.00 - 5.10) / 1800;
       else t = f.taxa;
-      if (fgts && f.faixa <= 2) t -= 0.5;
+      if (fgts && f.faixa <= 3) t -= 0.5;
       return Math.round(t * 100) / 100;
     }
 
     function estimarSubsidio(d, f) {
       if (!f || !f.subsidio) return 0;
       if (d.imovel > f.tetoImovel) return 0;
-      const c = SUBSIDIO_CALIB;
-      const renda = d.rendaCaixa;
-      let v = renda <= c.renda ? c.valorNovo : c.valorNovo * Math.max(0, (c.rendaZero - renda) / (c.rendaZero - c.renda));
+      const c = SUBSIDIO_CALIB, pts = c.pontos, renda = d.rendaCaixa;
+      let v = 0;
+      if (renda <= pts[0][0]) v = pts[0][1];
+      else if (renda >= pts[pts.length - 1][0]) v = pts[pts.length - 1][1];
+      else {
+        for (let k = 0; k < pts.length - 1; k++) {
+          if (renda >= pts[k][0] && renda <= pts[k + 1][0]) {
+            v = pts[k][1] + (pts[k + 1][1] - pts[k][1]) * (renda - pts[k][0]) / (pts[k + 1][0] - pts[k][0]);
+            break;
+          }
+        }
+      }
       if (!d.novo) v *= c.fatorUsado;
       if (!d.dependente) v *= c.fatorSemDep;
       v = Math.min(v, SUBSIDIO_MAX, Math.max(0, d.imovel - d.entrada));
@@ -620,9 +633,9 @@
         if (f) {
           const op = {
             id: 'mcmv' + f.faixa,
-            nome: 'Caixa — Minha Casa Minha Vida, Faixa ' + f.faixa,
+            nome: f.faixa === enq.faixaRenda.faixa ? 'Caixa — Minha Casa Minha Vida, Faixa ' + f.faixa : 'Caixa — Minha Casa Minha Vida (taxa da Faixa ' + f.faixa + ', imóvel acima do teto)',
             taxa: taxaMcmv(f, d.rendaCaixa, d.fgts), cotaSac: f.cota, cotaPrice: f.cota,
-            subsidio: f.subsidio ? d.subsidio : 0, mcmv: true, caixa: true, semTarifa: f.subsidio
+            subsidio: f.subsidio ? d.subsidio : 0, mcmv: true, caixa: true, semTarifa: (f.subsidio && d.rendaCaixa <= ENC.rendaIsencaoTarifa)
           };
           ops.push(op);
         } else {
