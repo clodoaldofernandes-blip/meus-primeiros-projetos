@@ -45,6 +45,27 @@
     .logo { font-size: 1.2rem; font-weight: 800; color: var(--laranja); }
     .logo span { color: var(--azul); }
 
+    .header-dir { display: flex; align-items: center; gap: 1rem; }
+    .btn-conta { background: #fff; border: 1.5px solid var(--azul); color: var(--azul); border-radius: 8px; padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .btn-conta:hover { background: var(--azul-claro); }
+    .selo-pro { background: var(--laranja); color: #fff; font-size: 0.7rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 20px; letter-spacing: 0.3px; }
+    .ov { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.75); align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
+    .ov .caixa { background: #fff; border-radius: 16px; padding: 2rem 1.75rem; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.3); position: relative; }
+    .ov h2 { font-size: 1.25rem; font-weight: 800; color: #111; margin-bottom: 0.5rem; }
+    .ov p.txt { color: #555; font-size: 0.88rem; line-height: 1.55; margin-bottom: 1rem; }
+    .preco-box { background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 12px; padding: 0.8rem; margin-bottom: 1rem; }
+    .preco-box b { font-size: 1.9rem; font-weight: 800; color: #c2410c; }
+    .preco-box small { display: block; font-size: 0.75rem; color: #9a3412; font-weight: 600; margin-top: 0.15rem; }
+    .passos { text-align: left; font-size: 0.8rem; color: #444; line-height: 1.6; margin: 0 0 1rem 1.1rem; }
+    .ov .bt { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; text-decoration: none; border: none; cursor: pointer; padding: 0.8rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.92rem; font-family: inherit; margin-bottom: 0.6rem; }
+    .ov .bt.azul { background: var(--azul); color: #fff; }
+    .ov .bt.laranja { background: var(--laranja); color: #fff; }
+    .ov .bt.verde { background: #25d366; color: #fff; }
+    .ov input { width: 100%; padding: 0.75rem 0.85rem; border: 1.5px solid var(--cinza-borda); border-radius: 10px; font-size: 0.95rem; font-family: inherit; margin-bottom: 0.7rem; outline: none; }
+    .ov input:focus { border-color: var(--azul); }
+    .ov .msg-erro { background: #fee2e2; color: #991b1b; font-size: 0.8rem; font-weight: 600; padding: 0.6rem 0.8rem; border-radius: 8px; margin-bottom: 0.7rem; display: none; }
+    .ov .fechar { position: absolute; top: 0.6rem; right: 0.9rem; background: none; border: none; font-size: 1.5rem; color: #999; cursor: pointer; }
+    .ov .link { background: none; border: none; color: var(--azul); font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: inherit; text-decoration: underline; }
     header a { color: var(--azul); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: opacity 0.2s; }
     header a:hover { opacity: 0.7; }
 
@@ -227,24 +248,46 @@
 </head>
 <body>
 
-  <!-- BLOQUEIO DE LIMITE -->
-  <div id="bloqueioOverlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.75); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
-    <div style="background:white; border-radius:16px; padding:2.5rem; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.3);">
-      <div style="font-size:3rem; margin-bottom:1rem;">🔒</div>
-      <h2 style="font-size:1.3rem; font-weight:800; color:#111; margin-bottom:.5rem;">Limite gratuito atingido</h2>
-      <p style="color:#555; font-size:.9rem; line-height:1.6; margin-bottom:1.5rem;">Você usou suas <strong>2 simulações gratuitas</strong> do <strong>Financia Fácil</strong>.<br><br>Para continuar usando sem limites, fale comigo no WhatsApp.</p>
-      <a href="https://wa.me/5583982001314?text=Olá Clodoaldo! Quero acesso ilimitado ao Financia Fácil."
-         target="_blank"
-         style="display:inline-flex; align-items:center; gap:.5rem; background:#25d366; color:white; text-decoration:none; padding:.85rem 1.75rem; border-radius:10px; font-weight:700; font-size:.95rem; margin-bottom:.75rem; width:100%; justify-content:center;">
-        📱 Falar no WhatsApp
-      </a>
-      <p style="margin-top:1rem; font-size:.75rem; color:#aaa;">Clodoaldo Fernandes · Analista e Desenvolvedor de Sistemas</p>
+  <!-- BLOQUEIO DE LIMITE / COMPRA DO PRO -->
+  <div id="bloqueioOverlay" class="ov" style="z-index:9999;">
+    <div class="caixa">
+      <div style="font-size:2.4rem; margin-bottom:0.6rem;">🔒</div>
+      <h2>Suas 2 simulações grátis acabaram</h2>
+      <p class="txt">Libere o <b>Financia Fácil PRO</b> e simule sem limites, quantas vezes precisar.</p>
+      <div class="preco-box"><b>R$ 29,90</b><small>pagamento único · sem mensalidade</small></div>
+      <ol class="passos">
+        <li><b>Crie sua conta</b> com e-mail e senha.</li>
+        <li><b>Pague</b> usando o <b>mesmo e-mail</b> da conta.</li>
+        <li>O PRO é liberado na sua conta.</li>
+      </ol>
+      <button class="bt azul" onclick="abrirLogin('cadastro')">👤 Criar conta ou entrar</button>
+      <a id="btnComprar" class="bt laranja" href="#" target="_blank" rel="noopener" style="display:none;">💳 Comprar por R$ 29,90</a>
+      <a id="btnWhats" class="bt verde" href="#" target="_blank" rel="noopener">📲 Pagar por Pix e liberar pelo WhatsApp</a>
+      <p style="margin-top:0.6rem; font-size:0.75rem; color:#aaa;">Clodoaldo Fernandes · Analista e Desenvolvedor de Sistemas</p>
+    </div>
+  </div>
+
+  <!-- LOGIN / CADASTRO -->
+  <div id="loginOverlay" class="ov" style="z-index:10000;">
+    <div class="caixa">
+      <button class="fechar" onclick="fecharLogin()" aria-label="Fechar">×</button>
+      <h2 id="loginTitulo">Criar conta</h2>
+      <p class="txt" id="loginSub">Use o e-mail com que você vai pagar. É ele que libera o PRO.</p>
+      <div id="loginErro" class="msg-erro"></div>
+      <input type="email" id="loginEmail" placeholder="seu@email.com" autocomplete="email" autocapitalize="off" autocorrect="off">
+      <input type="password" id="loginSenha" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password">
+      <button class="bt azul" id="btnLoginEnviar" onclick="enviarLogin()">Criar conta</button>
+      <button class="link" id="btnLoginAlternar" onclick="alternarLogin()">Já tenho conta. Entrar</button>
     </div>
   </div>
 
   <header>
     <div class="logo">Financia <span>Fácil</span></div>
-    <a href="index.html">← Voltar ao site</a>
+    <div class="header-dir">
+      <span id="seloPro" class="selo-pro" style="display:none;">PRO ✓</span>
+      <button id="btnConta" class="btn-conta" onclick="cliqueConta()">👤 Entrar</button>
+      <a href="index.html">← Voltar ao site</a>
+    </div>
   </header>
 
   <!-- CABEÇALHO SÓ APARECE NA IMPRESSÃO -->
@@ -973,31 +1016,173 @@
       ULTIMO = null;
     }
 
-    /* ---------- LIMITE DE USO GRATUITO ---------- */
+    /* ---------- LIMITE DE USO GRATUITO E PRO ---------- */
     const CHAVE_USO_CALC = 'usosCF_calculadora';
     const LIMITE_USO = 2;
+    const WHATSAPP = '5583982001314';
+    // Link de compra da Kiwify (R$ 29,90, pagamento único). Em branco, o botão "Comprar" fica escondido.
+    const LINK_COMPRA = '';
+
+    window.FF_PRO = false;
+    window.FF_EMAIL = '';
+    window.FF_AUTH_PRONTO = false;
 
     function verificarLimite() {
+      if (window.FF_PRO) return true;
       let usos = 0;
       try { usos = Number(localStorage.getItem(CHAVE_USO_CALC) || 0); } catch (e) {}
       if (usos >= LIMITE_USO) {
-        document.getElementById('bloqueioOverlay').style.display = 'flex';
+        abrirBloqueio();
         return false;
       }
       return true;
     }
     function registrarUso() {
+      if (window.FF_PRO) return;
       try {
         const usos = Number(localStorage.getItem(CHAVE_USO_CALC) || 0);
         localStorage.setItem(CHAVE_USO_CALC, usos + 1);
       } catch (e) {}
     }
 
+    function linkWhats() {
+      const email = window.FF_EMAIL ? 'Meu e-mail de cadastro: ' + window.FF_EMAIL : 'Vou criar a conta com o e-mail: ';
+      const texto = 'Olá Clodoaldo! Quero liberar o Financia Fácil PRO (R$ 29,90, pagamento único). ' + email;
+      return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
+    }
+    function abrirBloqueio() {
+      document.getElementById('btnWhats').href = linkWhats();
+      const c = document.getElementById('btnComprar');
+      if (LINK_COMPRA) { c.href = LINK_COMPRA; c.style.display = 'flex'; }
+      document.getElementById('bloqueioOverlay').style.display = 'flex';
+    }
+
+    let modoCadastro = true;
+    function abrirLogin(modo) {
+      modoCadastro = modo !== 'entrar';
+      renderLogin();
+      document.getElementById('loginErro').style.display = 'none';
+      document.getElementById('loginOverlay').style.display = 'flex';
+    }
+    function fecharLogin() { document.getElementById('loginOverlay').style.display = 'none'; }
+    function alternarLogin() { modoCadastro = !modoCadastro; renderLogin(); }
+    function renderLogin() {
+      document.getElementById('loginTitulo').textContent = modoCadastro ? 'Criar conta' : 'Entrar';
+      document.getElementById('loginSub').textContent = modoCadastro
+        ? 'Use o e-mail com que você vai pagar. É ele que libera o PRO.'
+        : 'Entre com o e-mail e a senha da sua conta.';
+      document.getElementById('btnLoginEnviar').textContent = modoCadastro ? 'Criar conta' : 'Entrar';
+      document.getElementById('btnLoginAlternar').textContent = modoCadastro ? 'Já tenho conta. Entrar' : 'Ainda não tenho conta. Criar';
+    }
+    function mostrarErroLogin(t) {
+      const e = document.getElementById('loginErro');
+      e.textContent = t; e.style.display = 'block';
+    }
+    async function enviarLogin() {
+      if (!window.ffAuth) { mostrarErroLogin('Não foi possível conectar. Verifique a internet e recarregue a página.'); return; }
+      const email = document.getElementById('loginEmail').value.trim();
+      const senha = document.getElementById('loginSenha').value;
+      const btn = document.getElementById('btnLoginEnviar');
+      btn.disabled = true;
+      try {
+        await window.ffAuth.entrar(modoCadastro, email, senha);
+        document.getElementById('loginSenha').value = '';
+        fecharLogin();
+      } catch (erro) {
+        const msgs = {
+          'auth/invalid-email': 'E-mail inválido.',
+          'auth/missing-password': 'Informe uma senha.',
+          'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
+          'auth/email-already-in-use': 'Já existe uma conta com esse e-mail. Toque em "Já tenho conta".',
+          'auth/invalid-credential': 'E-mail ou senha incorretos.',
+          'auth/wrong-password': 'E-mail ou senha incorretos.',
+          'auth/user-not-found': 'E-mail ou senha incorretos.',
+          'auth/too-many-requests': 'Muitas tentativas. Aguarde um momento e tente de novo.'
+        };
+        mostrarErroLogin(msgs[erro && erro.code] || 'Não foi possível entrar. Tente novamente.');
+      }
+      btn.disabled = false;
+    }
+    function cliqueConta() {
+      if (window.FF_EMAIL) { if (window.ffAuth) window.ffAuth.sair(); }
+      else abrirLogin('entrar');
+    }
+    function atualizarConta() {
+      const btn = document.getElementById('btnConta');
+      btn.textContent = window.FF_EMAIL ? 'Sair' : '👤 Entrar';
+      btn.title = window.FF_EMAIL || '';
+      document.getElementById('seloPro').style.display = window.FF_PRO ? 'inline-block' : 'none';
+      if (window.FF_PRO) document.getElementById('bloqueioOverlay').style.display = 'none';
+      document.getElementById('btnWhats').href = linkWhats();
+    }
+
     window.addEventListener('load', function () {
       carregarCorretor();
       document.getElementById('refTaxas').innerHTML =
-        'Taxas de referência de mercado (' + REFERENCIA + '), juros nominais ao ano, sem TR, seguros e tarifas.<br>As condições reais variam por cliente e podem mudar a qualquer momento.';
-      verificarLimite();
+        'Taxas do Minha Casa Minha Vida calibradas com simulações reais da Caixa; demais bancos com taxas de referência (' + REFERENCIA + '). Juros nominais ao ano.<br>As condições reais variam por cliente e podem mudar a qualquer momento.';
+      document.getElementById('btnWhats').href = linkWhats();
+      // Se o login não responder em poucos segundos, aplica o limite grátis normalmente
+      setTimeout(function () { if (!window.FF_AUTH_PRONTO) verificarLimite(); }, 4000);
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot, getDoc, setDoc }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Mesmo projeto Firebase dos outros sistemas (clodoaldofernandes-crm)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXh4XmsS5YwoCkjd_-ozf_M5xiZlKsc-U",
+      authDomain: "clodoaldofernandes-crm.firebaseapp.com",
+      projectId: "clodoaldofernandes-crm",
+      storageBucket: "clodoaldofernandes-crm.firebasestorage.app",
+      messagingSenderId: "219414452",
+      appId: "1:219414452:web:702d6a061bc3d60a3dbce1",
+      measurementId: "G-MBJFQR0X9J"
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    window.ffAuth = {
+      entrar: function (cadastro, email, senha) {
+        return cadastro ? createUserWithEmailAndPassword(auth, email, senha) : signInWithEmailAndPassword(auth, email, senha);
+      },
+      sair: function () { return signOut(auth); }
+    };
+
+    let pararPerfil = null;
+    onAuthStateChanged(auth, async function (usuario) {
+      if (pararPerfil) { pararPerfil(); pararPerfil = null; }
+      if (!usuario) {
+        window.FF_EMAIL = ''; window.FF_PRO = false; window.FF_AUTH_PRONTO = true;
+        atualizarConta();
+        verificarLimite();
+        return;
+      }
+      window.FF_EMAIL = usuario.email || '';
+      const perfilRef = doc(db, 'usuarios', usuario.uid);
+      // Cria o perfil só se ainda não existir (nunca sobrescreve)
+      try {
+        const snap = await getDoc(perfilRef);
+        if (!snap.exists()) {
+          await setDoc(perfilRef, { proFinanciaFacil: false, email: usuario.email, criadoEm: new Date().toLocaleString('pt-BR') });
+        }
+      } catch (erro) { console.error('Erro ao verificar perfil:', erro); }
+      pararPerfil = onSnapshot(perfilRef, function (snap) {
+        window.FF_PRO = snap.exists() && snap.data().proFinanciaFacil === true;
+        window.FF_AUTH_PRONTO = true;
+        atualizarConta();
+        if (!window.FF_PRO) verificarLimite();
+      }, function (erro) {
+        console.error(erro);
+        window.FF_AUTH_PRONTO = true;
+        atualizarConta();
+        verificarLimite();
+      });
     });
   </script>
 
