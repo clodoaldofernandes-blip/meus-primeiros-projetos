@@ -291,6 +291,17 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal, .hero-img img { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
     }
+
+    /* Painel digital (faixa rolante) */
+    .painel { overflow: hidden; background: linear-gradient(90deg, #0d1430, #131b3f, #0d1430); border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+    .painel-trilho { display: flex; width: max-content; animation: painel-rolar 40s linear infinite; }
+    .painel:hover .painel-trilho { animation-play-state: paused; }
+    .painel-grupo { display: flex; align-items: center; flex-shrink: 0; }
+    .painel-grupo a { display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1.6rem; color: var(--suave); font-size: .88rem; font-weight: 600; text-decoration: none; white-space: nowrap; position: relative; transition: color var(--transition); }
+    .painel-grupo a::after { content: ""; position: absolute; right: -3px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--azul); opacity: .6; }
+    .painel-grupo a:hover { color: #fff; }
+    @keyframes painel-rolar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .painel-trilho { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .painel-grupo[aria-hidden="true"] { display: none; } }
   </style>
 </head>
 
@@ -327,6 +338,14 @@
       <img src="site-hero.png" alt="Ilustração 3D com painel de sistemas e cubos coloridos">
     </div>
   </section>
+
+  <!-- PAINEL DIGITAL -->
+  <div class="painel" aria-label="Tudo o que ofereço">
+    <div class="painel-trilho">
+      <div class="painel-grupo"><a href="#sistemas"><span>💻</span>Sistemas e softwares sob medida</a><a href="#sites"><span>🌐</span>Sites profissionais</a><a href="#sistemas"><span>📱</span>Aplicativos</a><a href="sistemas/"><span>🏠</span>Cliente Fácil</a><a href="sistemas/"><span>💅</span>Estética Fácil</a><a href="sistemas/"><span>🩺</span>Fisioterapia Fácil</a><a href="sistemas/"><span>🛍️</span>Loja Fácil</a><a href="sistemas/"><span>🧮</span>Financia Fácil</a><a href="sistemas/"><span>✨</span>ProfiPost</a><a href="cartaovirtual/"><span>📇</span>Cartão virtual</a></div>
+      <div class="painel-grupo" aria-hidden="true"><a href="#sistemas" tabindex="-1"><span>💻</span>Sistemas e softwares sob medida</a><a href="#sites" tabindex="-1"><span>🌐</span>Sites profissionais</a><a href="#sistemas" tabindex="-1"><span>📱</span>Aplicativos</a><a href="sistemas/" tabindex="-1"><span>🏠</span>Cliente Fácil</a><a href="sistemas/" tabindex="-1"><span>💅</span>Estética Fácil</a><a href="sistemas/" tabindex="-1"><span>🩺</span>Fisioterapia Fácil</a><a href="sistemas/" tabindex="-1"><span>🛍️</span>Loja Fácil</a><a href="sistemas/" tabindex="-1"><span>🧮</span>Financia Fácil</a><a href="sistemas/" tabindex="-1"><span>✨</span>ProfiPost</a><a href="cartaovirtual/" tabindex="-1"><span>📇</span>Cartão virtual</a></div>
+    </div>
+  </div>
 
   <div class="faixa reveal">
     <div class="num"><b>6</b><span>sistemas no ar</span></div>
