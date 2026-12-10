@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Comandos do Claude · Clodoaldo Fernandes</title>
+<meta name="description" content="Comandos prontos para usar o Claude na sua rotina, no dinheiro, nos estudos, no trabalho e no lazer. Grátis.">
+<meta property="og:title" content="Guia de Comandos do Claude">
+<meta property="og:description" content="Comandos prontos pra copiar e colar: rotina, dinheiro, estudos, trabalho e lazer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4efe6; --ink:#16181d; --muted:#5d5a55; --roxo:#6c4cf5; --amarelo:#ffd23f;
+    --card:#ffffff; --borda:#e6dccb;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+  .tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.08);text-decoration:none;color:var(--ink)}
+  .tag .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--roxo),#ff4f8b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .hero{margin-top:26px;background:var(--ink);color:#fff;border-radius:28px;padding:34px 26px;position:relative;overflow:hidden}
+  .hero .star{font-size:54px;color:var(--amarelo);line-height:1}
+  .hero h1{font-family:'Lora',serif;font-size:40px;line-height:1.08;margin-top:8px}
+  .hero p{color:#cfc9ee;margin-top:12px;font-size:17px}
+  .hero .chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero .chips span{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+  h2{font-family:'Lora',serif;font-size:28px;margin:40px 0 6px;display:flex;align-items:center;gap:10px}
+  h2 .ic{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:24px;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 6px 14px rgba(0,0,0,.12)}
+  .sub{color:var(--muted);font-size:16px}
+  .passo{background:#fff;border-radius:20px;padding:18px 20px;margin-top:14px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 8px 22px rgba(20,20,40,.08)}
+  .passo b.n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--roxo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .cmd{background:var(--card);border-radius:20px;padding:18px 18px 14px;margin-top:14px;box-shadow:0 8px 22px rgba(20,20,40,.08);border-left:6px solid var(--c,var(--roxo))}
+  .cmd .tit{font-weight:800;font-size:17px}
+  .cmd .txt{margin-top:8px;font-size:16px;color:#2b2a28;background:#faf7f1;border:1px dashed var(--borda);border-radius:12px;padding:12px 14px;white-space:pre-wrap}
+  .cmd .dica{font-size:14px;color:var(--muted);margin-top:8px}
+  .copy{margin-top:10px;display:inline-flex;align-items:center;gap:8px;border:none;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer;font-family:inherit}
+  .copy.ok{background:#1f9d55}
+  .box{background:#fff7d1;border:2px solid var(--amarelo);border-radius:20px;padding:18px 20px;margin-top:18px;font-size:16px}
+  .cta{margin-top:46px;background:var(--roxo);color:#fff;border-radius:28px;padding:30px 24px;text-align:center}
+  .cta h3{font-family:'Lora',serif;font-size:30px;line-height:1.15}
+  .cta p{margin-top:10px;color:#e7e1ff}
+  .btn{display:inline-block;margin-top:16px;background:var(--amarelo);color:var(--ink);font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px;font-size:17px}
+  .btn.sec{background:rgba(255,255,255,.14);color:#fff;margin:10px 4px 0}
+  .servicos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+  .servicos span{background:rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700}
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
+  footer a{color:var(--roxo);font-weight:700;text-decoration:none}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:9}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="tag" href="https://instagram.com/clodoaldofernandess" target="_blank" rel="noopener"><span class="av">C</span>@clodoaldofernandess</a>
+
+  <section class="hero">
+    <div class="star">✦</div>
+    <h1>Guia de comandos do Claude</h1>
+    <p>Comandos prontos pra copiar, colar e usar na sua vida, de graça.</p>
+    <div class="chips"><span>🏠 Rotina</span><span>💰 Dinheiro</span><span>🎓 Estudos</span><span>💼 Trabalho</span><span>🎉 Lazer</span><span>🚀 Negócio</span></div>
+  </section>
+
+  <h2><span class="ic" style="background:#e9e3ff">🚀</span>Como começar</h2>
+  <p class="sub">Leva 1 minuto.</p>
+  <div class="passo"><b class="n">1</b><div>Entre em <b>claude.ai</b> ou baixe o app <b>Claude</b> no seu celular (iPhone ou Android).</div></div>
+  <div class="passo"><b class="n">2</b><div>Crie sua conta grátis com seu e-mail ou sua conta Google.</div></div>
+  <div class="passo"><b class="n">3</b><div>Toque em <b>Copiar</b> em um dos comandos abaixo, cole na conversa e troque o que está entre <b>[colchetes]</b> pelas suas informações.</div></div>
+  <div class="box">💡 <b>Dica de ouro:</b> quanto mais detalhes você der, melhor fica a resposta. E se não gostar, é só pedir: "melhora", "deixa mais curto" ou "faz de outro jeito".</div>
+
+  <!-- ROTINA -->
+  <h2><span class="ic" style="background:#ffc2d1">🏠</span>Rotina</h2>
+  <p class="sub">Organize seus dias sem esquecer nada.</p>
+
+  <div class="cmd" style="--c:#ff8fab"><div class="tit">Organizar a semana</div>
+  <div class="txt">Organiza minha semana. Eu trabalho de [horário], faço academia [dias e horário] e também preciso encaixar [outras tarefas]. Monta uma agenda de segunda a domingo em formato de tabela, com horários.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#ff8fab"><div class="tit">Lista de mercado inteligente</div>
+  <div class="txt">Monta uma lista de mercado para [número] pessoas para a semana, com café da manhã, almoço e jantar simples, gastando no máximo R$ [valor]. Organiza por seção do mercado.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#ff8fab"><div class="tit">Metas que saem do papel</div>
+  <div class="txt">Quero alcançar esta meta: [sua meta] em [prazo]. Divide em pequenos passos semanais, bem práticos, e me diz por onde começar hoje.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <!-- DINHEIRO -->
+  <h2><span class="ic" style="background:#c9f7d6">💰</span>Dinheiro</h2>
+  <p class="sub">Entenda pra onde o dinheiro vai e economize.</p>
+
+  <div class="cmd" style="--c:#3fd96f"><div class="tit">Onde economizar</div>
+  <div class="txt">Esses são meus gastos do mês: [liste os gastos com valores]. Onde eu consigo economizar R$ [valor] por mês sem mudar muito minha rotina? Me dá sugestões práticas.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#3fd96f"><div class="tit">Plano para juntar dinheiro</div>
+  <div class="txt">Eu ganho R$ [valor] por mês e quero juntar R$ [valor] para [objetivo] em [prazo]. Monta um plano mês a mês, dizendo quanto guardar e dicas para conseguir.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#3fd96f"><div class="tit">Comparar antes de comprar</div>
+  <div class="txt">Estou em dúvida entre [opção 1] e [opção 2]. Uso para [como vai usar]. Faz uma tabela comparando prós, contras e custo-benefício, e me diz qual faz mais sentido pra mim.</div>
+  <button class="copy">📋 Copiar</button>
+  <div class="dica">Ele te ajuda a pensar. A decisão final é sempre sua 😉</div></div>
+
+  <!-- ESTUDOS -->
+  <h2><span class="ic" style="background:#fff0a6">🎓</span>Estudos</h2>
+  <p class="sub">Aprenda qualquer coisa mais rápido.</p>
+
+  <div class="cmd" style="--c:#ffc928"><div class="tit">Explicação simples + quiz</div>
+  <div class="txt">Me explica [assunto] de um jeito simples, com exemplos do dia a dia. Depois me faz 5 perguntas, uma de cada vez, pra eu treinar, e corrige minhas respostas.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#ffc928"><div class="tit">Resumo de texto ou PDF</div>
+  <div class="txt">Resume esse material em tópicos curtos, destacando o que é mais importante para uma prova. No final, lista 5 possíveis perguntas de prova. [cole o texto ou anexe o PDF]</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#ffc928"><div class="tit">Plano de estudos</div>
+  <div class="txt">Tenho [dias/semanas] até [prova ou objetivo] e posso estudar [horas] por dia. O conteúdo é: [lista dos assuntos]. Monta um plano de estudos dia a dia, com revisões.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <!-- TRABALHO -->
+  <h2><span class="ic" style="background:#cde9f6">💼</span>Trabalho</h2>
+  <p class="sub">Escreva melhor e ganhe tempo.</p>
+
+  <div class="cmd" style="--c:#3ba7f0"><div class="tit">Reescrever e-mail ou mensagem</div>
+  <div class="txt">Reescreve essa mensagem de forma profissional, educada e clara, mantendo a ideia principal: [cole sua mensagem]</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#3ba7f0"><div class="tit">Currículo caprichado</div>
+  <div class="txt">Me ajuda a montar um currículo para a vaga de [cargo]. Minhas experiências são: [liste]. Minha formação é: [liste]. Deixa objetivo, em tópicos, destacando resultados.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#3ba7f0"><div class="tit">Preparar uma reunião ou entrevista</div>
+  <div class="txt">Vou ter uma [reunião/entrevista] sobre [assunto]. Me ajuda a preparar: os pontos principais pra falar, 5 perguntas que podem me fazer e boas respostas pra cada uma.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <!-- LAZER -->
+  <h2><span class="ic" style="background:#ffd9c2">🎉</span>Lazer</h2>
+  <p class="sub">Aproveite melhor o seu tempo livre.</p>
+
+  <div class="cmd" style="--c:#ff8a3d"><div class="tit">Roteiro de passeio</div>
+  <div class="txt">Monta um roteiro de passeio de [1 dia/fim de semana] em [cidade], com praia, comida boa e lugares bonitos pra tirar foto. Inclui horários e uma ideia de quanto vou gastar.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#ff8a3d"><div class="tit">Ideia de presente</div>
+  <div class="txt">Me dá 10 ideias de presente para [pessoa], que tem [idade] anos e gosta de [gostos]. Quero gastar até R$ [valor]. Separa entre presentes criativos e práticos.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd" style="--c:#ff8a3d"><div class="tit">Receita com o que tem em casa</div>
+  <div class="txt">Tenho em casa: [liste os ingredientes]. Me sugere 3 receitas fáceis que eu consigo fazer com isso, com o passo a passo.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <!-- NEGÓCIO -->
+  <h2><span class="ic" style="background:#e9e3ff">🚀</span>Bônus: pro seu negócio</h2>
+  <p class="sub">Pra quem vende, presta serviço ou tem loja.</p>
+
+  <div class="cmd"><div class="tit">1 mês de posts</div>
+  <div class="txt">Tenho um negócio de [o que você vende] em [cidade], para [quem é seu cliente]. Cria um calendário de 30 dias de posts para o Instagram, com tema, legenda e hashtags de cada dia.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd"><div class="tit">Respostas prontas para clientes</div>
+  <div class="txt">Meus clientes sempre perguntam: [liste as perguntas mais comuns]. Cria respostas curtas, simpáticas e profissionais pra eu salvar no WhatsApp.</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <div class="cmd"><div class="tit">Roteiro de reels</div>
+  <div class="txt">Transforma essa ideia num roteiro de reels de 30 segundos, com um gancho forte nos 3 primeiros segundos e uma chamada no final: [sua ideia]</div>
+  <button class="copy">📋 Copiar</button></div>
+
+  <section class="cta">
+    <div style="font-size:46px;color:var(--amarelo);line-height:1">✦</div>
+    <h3>Tecnologia pra facilitar sua vida e seu negócio</h3>
+    <p>Sou Clodoaldo, Analista e Desenvolvedor de Sistemas em João Pessoa.</p>
+    <div class="servicos">
+      <span>🌐 Sites</span><span>⚙️ Sistemas</span><span>📱 Apps sob medida</span><span>🎓 Cursos grátis</span><span>💡 Dicas de tecnologia</span>
+    </div>
+    <a class="btn" href="https://wa.me/558382001314?text=Oi%20Clodoaldo!%20Vim%20pelo%20guia%20de%20comandos%20do%20Claude." target="_blank" rel="noopener">💬 Falar comigo no WhatsApp</a><br>
+    <a class="btn sec" href="https://instagram.com/clodoaldofernandess" target="_blank" rel="noopener">📸 Seguir no Instagram</a>
+    <a class="btn sec" href="https://clodoaldofernandes.com.br/" target="_blank" rel="noopener">🔗 Ver meu site</a>
+  </section>
+
+  <footer>
+    Feito por <a href="https://instagram.com/clodoaldofernandess" target="_blank" rel="noopener">@clodoaldofernandess</a><br>
+    Analista e Desenvolvedor de Sistemas · João Pessoa/PB
+  </footer>
+</div>
+<div class="toast" id="toast">✅ Comando copiado!</div>
+<script>
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var txt = btn.parentElement.querySelector('.txt').innerText;
+      function done(){
+        btn.classList.add('ok'); btn.textContent='✅ Copiado!';
+        var t=document.getElementById('toast'); t.classList.add('show');
+        setTimeout(function(){ btn.classList.remove('ok'); btn.textContent='📋 Copiar'; t.classList.remove('show'); }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+        ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
+      }
+    });
+  });
+</script>
+</body>
+</html>
