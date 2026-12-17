@@ -700,13 +700,16 @@
 
       // Ícones presos na superfície do globo, cada um ligado ao seu cartão de fora
       const paraEsfera = (la, lo) => { const a = la * Math.PI / 180, b = lo * Math.PI / 180; return [Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b)]; };
+      // Fotos reais (Unsplash, uso livre) — cada uma combina com o cartão de fora
+      const foto = (id) => `https://images.unsplash.com/photo-${id}?w=240&h=240&fit=crop&crop=entropy&q=70&auto=format`;
       const icones = [
-        { p: paraEsfera(28, -20), emoji: '🤖', cor: '#34d399', el: document.querySelector('.f-ia') },
-        { p: paraEsfera(35, 70), emoji: '🌐', cor: '#60a5fa', el: document.querySelector('.f-site') },
-        { p: paraEsfera(-25, 140), emoji: '💻', cor: '#a78bfa', el: document.querySelector('.f-sis') },
-        { p: paraEsfera(-30, -100), emoji: '📱', cor: '#f472b6', el: document.querySelector('.f-app') },
-        { p: paraEsfera(5, -170), emoji: '☁️', cor: '#facc15', el: document.querySelector('.f-nuvem') }
+        { p: paraEsfera(28, -20), emoji: '🤖', cor: '#34d399', el: document.querySelector('.f-ia'), src: foto('1680783954745-3249be59e527') },
+        { p: paraEsfera(35, 70), emoji: '🌐', cor: '#60a5fa', el: document.querySelector('.f-site'), src: foto('1678690832311-bb6e361989ca') },
+        { p: paraEsfera(-25, 140), emoji: '💻', cor: '#a78bfa', el: document.querySelector('.f-sis'), src: foto('1658086351750-1ec43149a713') },
+        { p: paraEsfera(-30, -100), emoji: '📱', cor: '#f472b6', el: document.querySelector('.f-app'), src: foto('1571867424485-4754edeaf0b8') },
+        { p: paraEsfera(5, -170), emoji: '☁️', cor: '#facc15', el: document.querySelector('.f-nuvem'), src: foto('1558494949-ef010cbdcc31') }
       ];
+      icones.forEach(ic => { const im = new Image(); im.onload = () => { ic.img = im; }; im.src = ic.src; });
       // conexões entre os ícones
       icones.forEach((ic, i) => rotas.push({ a: ic.p, b: icones[(i + 1) % icones.length].p, fase: i / 5 + 0.05 }));
 
@@ -793,14 +796,37 @@
             ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.stroke();
             ctx.setLineDash([]);
           }
-          const raio = (11 + z * 7) * (W / 480);
-          ctx.globalAlpha = 0.35 + forca * 0.65;
+          // foto redonda, maior quando está mais de frente
+          const raio = (22 + z * 22) * (W / 480);
+          ctx.globalAlpha = 0.3 + forca * 0.7;
+          ctx.save();
+          ctx.shadowColor = ic.cor; ctx.shadowBlur = 22;
           ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(16,23,52,.92)'; ctx.fill();
-          ctx.lineWidth = 1.6; ctx.strokeStyle = ic.cor; ctx.shadowColor = ic.cor; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
-          ctx.font = `${Math.round(raio * 1.1)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+          ctx.fillStyle = 'rgba(16,23,52,.95)'; ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.clip();
+          if (ic.img) {
+            ctx.drawImage(ic.img, x - raio, y - raio, raio * 2, raio * 2);
+            // leve brilho colorido por cima da foto
+            const brilho = ctx.createRadialGradient(x - raio * .4, y - raio * .4, raio * .1, x, y, raio);
+            brilho.addColorStop(0, 'rgba(255,255,255,.18)'); brilho.addColorStop(1, ic.cor + '33');
+            ctx.fillStyle = brilho; ctx.fillRect(x - raio, y - raio, raio * 2, raio * 2);
+          } else {
+            ctx.font = `${Math.round(raio)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(ic.emoji, x, y);
+          }
+          ctx.restore();
+          ctx.globalAlpha = 0.3 + forca * 0.7;
+          ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2);
+          ctx.lineWidth = 2.5; ctx.strokeStyle = ic.cor; ctx.stroke();
+          // selo com o emoji no canto da foto
+          const sx = x + raio * .72, sy = y + raio * .72, sr = Math.max(8, raio * .32);
+          ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fillStyle = '#0b1020'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = ic.cor; ctx.stroke();
+          ctx.font = `${Math.round(sr * 1.1)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(ic.emoji, x, y + raio * 0.05);
+          ctx.fillText(ic.emoji, sx, sy + 1);
           ctx.globalAlpha = 1;
         }
       }
